@@ -14,10 +14,10 @@ html {
 
 body {
   margin: 0;
-  background: #000;
+  background: #f8f8f8;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
-  color: #d9d9d9;
+  color: #373737;
 }
 
 img {
@@ -44,7 +44,7 @@ a {
   width: 640px;
   margin: 0 auto;
   overflow: hidden;
-  background: #000;
+  background: #f8f8f8;
 }
 
 @media (max-width: 639px) { .page { zoom: 0.9; } }
@@ -67,7 +67,7 @@ a {
 .body-text {
   font-size: 12px;
   line-height: 1.5;
-  color: #d9d9d9;
+  color: #373737;
 }
 
 .body-text p + p {

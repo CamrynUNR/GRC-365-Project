@@ -8,7 +8,7 @@
   --lime: #64ff5b;
   --mint: #38996a;
   --light-green: #d4f5a0;
-  --caption: #9aa3b0;
+  --caption: #5b6472;
   --shadow: 4px 4px 4px rgba(25, 15, 48, 0.35);
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
 .k-body {
   font-size: 12px;
   line-height: 1.6;
-  color: #d9d9d9;
+  color: #373737;
 }
 
 .k-body p + p {
@@ -86,7 +86,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: normal;
-  color: var(--lime);
+  color: var(--forest);
   white-space: nowrap;
 }
 
@@ -106,7 +106,7 @@
   font-weight: 600;
   font-size: 12px;
   line-height: 1.5;
-  color: #fff;
+  color: var(--navy);
 }
 
 .k-bar {
@@ -128,7 +128,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: normal;
-  color: var(--lime);
+  color: var(--forest);
   white-space: nowrap;
 }
 
@@ -443,7 +443,7 @@
 .k-brand-quote__close {
   font-weight: 700;
   line-height: 0.8;
-  color: var(--lime);
+  color: var(--forest);
 }
 
 .k-brand-quote__open {
@@ -560,7 +560,6 @@
   width: 400px;
   padding: 18px;
   background: var(--navy);
-  border: 1px solid rgba(100, 255, 91, 0.35); /* keeps the dark card visible on black */
   border-radius: 14px;
 }
 
