@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="640" height="13" viewBox="0 0 640 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Accent stripe" d="M0 0H640V13H0V0Z" fill="url(#paint0_linear_0_542)"/>
+<defs>
+<linearGradient id="paint0_linear_0_542" x1="0" y1="4" x2="640" y2="4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#64FF5B"/>
+<stop offset="1" stop-color="#11FF83"/>
+</linearGradient>
+</defs>
+</svg>

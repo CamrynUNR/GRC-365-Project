@@ -1,0 +1,724 @@
+/* Cushionly — Kakeibo case study */
+
+.kakeibo {
+  --navy: #190f30;
+  --slate: #202f53;
+  --forest: #26662b;
+  --bright: #11ff83;
+  --lime: #64ff5b;
+  --mint: #38996a;
+  --light-green: #d4f5a0;
+  --caption: #5b6472;
+  --shadow: 4px 4px 4px rgba(25, 15, 48, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Shared ---------- */
+.k-body {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #373737;
+}
+
+.k-body p + p {
+  margin-top: 19.2px; /* one empty line, as in the design */
+}
+
+.k-center {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.k-center > .k-body {
+  width: 400px;
+}
+
+/* Headings in the design are indented with leading spaces; this reproduces that offset. */
+.k-indent {
+  padding-left: 78px;
+}
+
+.k-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.k-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.k-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.k-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.k-shot {
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.k-shot--lg {
+  box-shadow: 4.808px 4.808px 4.808px rgba(25, 15, 48, 0.35);
+}
+
+.k-caption {
+  font-style: italic;
+  font-size: 9px;
+  line-height: normal;
+  color: var(--caption);
+}
+
+.k-subhead {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.k-quote-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.k-quote {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.k-quote p {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.k-bar {
+  flex-shrink: 0;
+  width: 6px;
+  background: linear-gradient(to bottom, var(--lime), var(--forest));
+}
+
+.k-screen-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.k-screen-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.k-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 100px;
+  background: var(--navy);
+  font-size: 14px;
+  color: var(--bright);
+}
+
+/* ---------- Hero ---------- */
+.k-hero {
+  display: flex;
+  flex-direction: column;
+  height: 590px;
+  padding: 28px 40px 36px;
+  overflow: hidden;
+  background: linear-gradient(137.34deg, var(--navy) 8.333%, var(--slate) 61.47%, var(--forest) 101.42%);
+}
+
+.k-hero__top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 8px;
+  line-height: 10px;
+  color: var(--bright);
+  white-space: nowrap;
+}
+
+.k-hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 28px;
+  text-align: center;
+}
+
+.k-hero__title h1 {
+  width: 370px;
+  height: 71px;
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 55px;
+  color: #fff;
+}
+
+.k-hero__title h1 span {
+  color: var(--bright);
+}
+
+.k-hero__title p {
+  width: 480px;
+  height: 41px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.k-hero__mockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 28px;
+}
+
+.k-hero__mockup figcaption {
+  width: 386px;
+  font-style: italic;
+  font-size: 7px;
+  line-height: 10px;
+  color: var(--bright);
+}
+
+.macbook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 265px;
+  /* Figma shadows on an unfilled frame follow its contents, so use drop-shadow */
+  filter: drop-shadow(0 0 30px rgba(17, 255, 131, 0.18)) drop-shadow(0 18.068px 15px rgba(0, 0, 0, 0.5));
+}
+
+.macbook__lid {
+  position: relative;
+  width: 342.08px;
+  height: 250.61px;
+  overflow: hidden;
+  background: #0b0b0e;
+  border: 1.115px solid #9a9da3;
+  border-radius: 13.386px 13.386px 2.975px 2.975px;
+}
+
+.macbook__screen {
+  position: absolute;
+  left: 6.32px;
+  top: 9.3px;
+  width: 327.207px;
+  height: 232.763px;
+  overflow: hidden;
+  border-radius: 2.975px;
+}
+
+.macbook__glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(144.57deg, rgba(255, 255, 255, 0.1) 8.333%, rgba(255, 255, 255, 0) 45.833%);
+}
+
+.macbook__notch {
+  position: absolute;
+  left: 149.85px;
+  top: -1.11px;
+  width: 40.157px;
+  height: 7.437px;
+  background: #0b0b0e;
+  border-radius: 0 0 3.718px 3.718px;
+}
+
+.macbook__camera {
+  position: absolute;
+  left: 168.44px;
+  top: 1.12px;
+  width: 2.975px;
+  height: 2.975px;
+}
+
+.macbook__hinge {
+  flex-shrink: 0;
+  width: 437.652px;
+  height: 4.015px;
+  background: linear-gradient(to bottom, #3a3c41, #6e7177);
+  border-radius: 0 0 2.008px 2.008px;
+}
+
+.macbook__base {
+  position: relative;
+  flex-shrink: 0;
+  width: 401.572px;
+  height: 10.411px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #e4e6ea, #c3c6cc 45%, #8e9198);
+  border-radius: 2.231px 2.231px 10.411px 10.411px;
+}
+
+.macbook__base span {
+  position: absolute;
+  left: 172.53px;
+  top: 0;
+  width: 56.518px;
+  height: 3.718px;
+  background: linear-gradient(to bottom, #9a9da3, #b9bcc2);
+  border-radius: 0 0 3.718px 3.718px;
+}
+
+.k-hero__facts {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 593px;
+  margin: 0;
+  padding-top: 32px;
+}
+
+.k-hero__facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.k-hero__facts dt {
+  width: 47px;
+  font-weight: 500;
+  font-size: 8px;
+  line-height: 10px;
+  color: var(--bright);
+}
+
+.k-hero__facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 10px;
+  color: #fff;
+}
+
+.k-stripe {
+  width: 640px;
+  height: 13px;
+}
+
+/* ---------- Persona ---------- */
+.k-persona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  height: 336px;
+  padding: 32px 40px;
+}
+
+/* ---------- What exists ---------- */
+.k-exists {
+  gap: 20px;
+  height: 232px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
+.k-exists .section-title {
+  width: 100%;
+}
+
+/* ---------- Proposal ---------- */
+.k-proposal {
+  gap: 20px;
+  padding-top: 40px;
+  padding-bottom: 48px;
+  background: linear-gradient(110.89deg, #f2f9ee 2.4876%, var(--light-green) 84.47%, var(--bright) 132.83%);
+}
+
+.k-proposal .section-title {
+  color: var(--forest);
+}
+
+.k-pull {
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px 20px 26px;
+  background: #fff;
+  border-left: 15px solid var(--navy);
+  box-shadow: var(--shadow);
+}
+
+.k-pull p {
+  width: 496px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mint);
+}
+
+/* ---------- Design style ---------- */
+.k-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 37px;
+  height: 767px;
+  padding: 42px 40px 56px;
+}
+
+.k-style > .section-title {
+  width: 100%;
+}
+
+.k-brand {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.k-traits {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: -19px;
+}
+
+.trait-card {
+  width: 184.96px;
+  padding: 13.6px 13.6px 14.96px;
+  border: 0.68px solid rgba(17, 255, 131, 0.35);
+  border-radius: 9.52px;
+  background: linear-gradient(164.6deg, var(--navy) 8.333%, var(--slate) 66.667%, var(--forest) 91.667%);
+  filter: drop-shadow(0 5.44px 7.48px rgba(25, 15, 48, 0.18));
+  text-align: center;
+  font-weight: 600;
+  font-size: 14.96px;
+  line-height: 1.4;
+}
+
+.k-brand-quote {
+  display: flex;
+  justify-content: center;
+  padding: 0 41px 0 39px;
+}
+
+.k-brand-quote__grid {
+  display: inline-grid;
+  grid-template: max-content / max-content;
+  place-items: start;
+}
+
+.k-brand-quote__grid > * {
+  grid-area: 1 / 1;
+}
+
+.k-brand-quote__open,
+.k-brand-quote__close {
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--forest);
+}
+
+.k-brand-quote__open {
+  width: 64.87px;
+  height: 120.102px;
+  margin-top: 46.68px;
+  font-size: 167.656px;
+}
+
+.k-brand-quote__close {
+  width: 65.275px;
+  height: 170.755px;
+  margin-left: 452.77px;
+  font-size: 180.488px;
+  transform: rotate(180deg);
+}
+
+.k-brand-quote__box {
+  position: relative;
+  width: 455.504px;
+  height: 82.186px;
+  margin: 69.42px 0 0 29.81px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.k-brand-quote__box p {
+  position: absolute;
+  left: 36.5px;
+  top: 17.81px;
+  width: 441.568px;
+  font-weight: 600;
+  font-size: 13.354px;
+  line-height: 1.4;
+  color: var(--mint);
+}
+
+.k-palette {
+  display: flex;
+  width: 407.245px;
+  border: 0.727px solid transparent;
+  filter: drop-shadow(0 4.363px 6.545px rgba(25, 15, 48, 0.1));
+}
+
+.k-swatch {
+  flex: 1 0 0;
+  min-width: 1px;
+  padding: 50.906px 5.818px 8.727px 7.272px;
+  font-weight: 600;
+  font-size: 7.272px;
+  line-height: normal;
+  color: var(--navy);
+}
+
+.k-hierarchy {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.k-hierarchy__demo {
+  flex-shrink: 0;
+  width: 210px;
+  filter: drop-shadow(0 6px 9px rgba(25, 15, 48, 0.14));
+}
+
+.k-hierarchy__primary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 16px;
+  background: var(--navy);
+  white-space: nowrap;
+}
+
+.k-hierarchy__amount {
+  font-weight: 600;
+  font-size: 22px;
+  line-height: normal;
+  color: var(--bright);
+}
+
+.k-hierarchy__label {
+  font-size: 9px;
+  line-height: normal;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.k-hierarchy__secondary {
+  padding: 14px 16px;
+  background: linear-gradient(160.83deg, #f4fbef 8.333%, var(--light-green) 91.667%);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.k-hierarchy__text {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.k-components {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
+  padding: 18px;
+  background: var(--navy);
+  border-radius: 14px;
+}
+
+.k-components__row {
+  display: flex;
+  gap: 8px;
+}
+
+.k-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.k-btn:hover {
+  filter: brightness(1.12);
+}
+
+.k-btn:active {
+  transform: scale(0.97);
+}
+
+.k-btn:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
+
+.k-btn--primary {
+  width: 257px;
+  border: 0;
+  background: linear-gradient(to right, var(--lime), var(--bright));
+  font-size: 11px;
+  color: var(--navy);
+}
+
+.k-btn--filled,
+.k-btn--outline {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-size: 9px;
+  color: var(--lime);
+}
+
+.k-btn--filled {
+  border-color: rgba(100, 255, 91, 0.6);
+  background: linear-gradient(to right, var(--slate), var(--forest));
+}
+
+.k-btn--outline {
+  border-color: rgba(100, 255, 91, 0.7);
+  background: transparent;
+}
+
+/* ---------- Wireframes ---------- */
+.k-wireframes {
+  gap: 24px;
+  height: 1001px;
+  padding-top: 6px;
+  padding-bottom: 48px;
+}
+
+.k-wire-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 560px;
+  height: 619px;
+}
+
+/* ---------- The screens ---------- */
+.k-screens {
+  gap: 36px;
+  height: 1856px;
+  padding-top: 10px;
+  padding-bottom: 48px;
+}
+
+/* Screen write-ups span the full column so their 400px body text centers */
+.k-screens .k-col {
+  align-self: stretch;
+}
+
+.k-screens__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  width: 100%;
+}
+
+/* ---------- Fifth screen ---------- */
+.k-fifth {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  height: 1401px;
+  padding: 15px 40px 48px;
+}
+
+.k-fifth__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 0 80px;
+}
+
+.k-fifth__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 37px;
+  width: 100%;
+}
+
+.k-claude-pair {
+  position: relative;
+  width: 100%;
+  height: 384px;
+  overflow: hidden;
+}
+
+/* ---------- Conclusion ---------- */
+.k-conclusion {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 440px;
+  padding: 0 40px 56px;
+}
+
+/* ---------- Footer ---------- */
+.k-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  padding: 28px 40px;
+  background: linear-gradient(176.04deg, var(--navy) 8.333%, var(--slate) 68.689%, var(--forest) 121.83%);
+  color: var(--bright);
+  white-space: nowrap;
+}
+
+.k-footer__name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: normal;
+}
+
+.k-footer__credit {
+  font-weight: 500;
+  font-size: 9px;
+  line-height: normal;
+}

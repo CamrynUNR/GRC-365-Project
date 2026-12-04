@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Studies · Camryn Piccininni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=La+Belle+Aurore&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    .home { padding: 28px 40px 48px; }
+    .home__top {
+      font-weight: 500; font-size: 8px; line-height: 10px; color: #737880;
+    }
+    .home__title { margin-top: 32px; }
+    .home__cards { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+    .card {
+      position: relative; display: block; height: 220px; overflow: hidden;
+      border-radius: 14px; text-decoration: none;
+      box-shadow: 4px 4px 4px rgba(25, 15, 48, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 4px 8px 12px rgba(25, 15, 48, 0.3); }
+    .card:focus-visible { outline: 2px solid #706fc8; outline-offset: 3px; }
+    .card__label {
+      position: absolute; left: 24px; top: 20px;
+      font-weight: 500; font-size: 8px; line-height: 10px;
+    }
+    .card__desc {
+      position: absolute; left: 24px; bottom: 22px; width: 250px;
+      font-weight: 600; font-size: 11px; line-height: 1.4;
+    }
+    .card__img { position: absolute; object-fit: cover; }
+
+    .card--analog { background: linear-gradient(to bottom, #f8cfa5 29.268%, #fdc5d6 36.26%, #aeadea 122.23%); }
+    .card--analog .card__label { color: #706fc8; }
+    .card--analog .card__desc { color: #75529e; }
+    .card--analog .wordmark { position: absolute; left: 24px; top: 46px; white-space: nowrap; }
+    .card--analog .wordmark span:first-child {
+      font-family: "La Belle Aurore", cursive; font-size: 46px; color: #150156;
+    }
+    .card--analog .wordmark span:last-child {
+      font-family: "Luckiest Guy", sans-serif; font-size: 36px; color: #706fc8;
+    }
+
+    .card--kakeibo { background: linear-gradient(137.34deg, #190f30 8.333%, #202f53 61.47%, #26662b 101.42%); }
+    .card--kakeibo .card__label { color: #11ff83; }
+    .card--kakeibo .card__desc { color: rgba(255, 255, 255, 0.9); }
+    .card--kakeibo .wordmark {
+      position: absolute; left: 24px; top: 52px;
+      font-weight: 700; font-size: 52px; line-height: 1; color: #fff;
+    }
+    .card--kakeibo .wordmark span { color: #11ff83; }
+  </style>
+</head>
+<body>
+<main class="page home">
+  <p class="home__top">CAMRYN PICCININNI</p>
+  <h1 class="section-title home__title">Case Studies</h1>
+
+  <div class="home__cards">
+    <a class="card card--analog" href="analog.html">
+      <p class="card__label">Analog | CASE STUDY</p>
+      <p class="wordmark"><span>Cursive</span> <span>Quest</span></p>
+      <p class="card__desc">A mobile app designed to help children regain physical handwriting skills and relearn the lost art of cursive.</p>
+      <img class="card__img" src="assets/analog/screen-world-map.png" alt="" style="right:-10px; top:-6px; width:200px; height:275px">
+      <img class="card__img" src="assets/analog/hero-question.png" alt="" style="right:140px; top:40px; width:160px; height:220px">
+    </a>
+
+    <a class="card card--kakeibo" href="kakeibo.html">
+      <p class="card__label">Kakeibo | CASE STUDY</p>
+      <p class="wordmark">Cushion<span>ly</span></p>
+      <p class="card__desc">A desktop banking web app that rewards the payments you already make, so saving feels like it gives something back.</p>
+      <img class="card__img" src="assets/kakeibo/dashboard-default.png" alt="" style="right:24px; top:40px; width:230px; height:164px; border-radius:4px; box-shadow:0 0 30px rgba(17,255,131,0.18)">
+    </a>
+  </div>
+</main>
+</body>
+</html>
