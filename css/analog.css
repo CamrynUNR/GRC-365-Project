@@ -125,7 +125,7 @@
 .callout p {
   font-weight: 600;
   font-size: 12px;
-  color: #000;
+  color: #fff;
 }
 
 .cap10 {
@@ -216,13 +216,13 @@
   font-weight: 600;
   font-size: 12px;
   line-height: normal;
-  color: #000;
+  color: #fff;
 }
 
 .persona__list p {
   font-size: 11px;
   line-height: 1.5;
-  color: #373737;
+  color: #d9d9d9;
 }
 
 /* ---------- Figuring out what to build ---------- */
@@ -333,7 +333,7 @@
 .style__text {
   width: 400px;
   margin: 55.5px 0 0 119px;
-  color: #383838;
+  color: #d9d9d9;
   padding-bottom: 18px; /* trailing empty line in the design */
 }
 
@@ -372,7 +372,7 @@
 .modals__text {
   width: 400px;
   margin: 12px 0 0 120px;
-  color: #383838;
+  color: #d9d9d9;
 }
 
 /* ---------- Modals ---------- */
@@ -529,7 +529,7 @@
 .conclusion__text {
   width: 400px;
   margin: 23px 0 0 120px;
-  color: #212126;
+  color: #d9d9d9;
 }
 
 .conclusion__callout {
