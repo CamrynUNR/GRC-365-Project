@@ -16,6 +16,7 @@
 
   <!-- ============ Hero ============ -->
   <header class="hero">
+   <div class="hero__art grow">
     <p class="hero__meta-top abs" style="left:40px">CAMRYN PICCININNI</p>
     <p class="hero__meta-top abs" style="right:40px; text-align:right">Analog | CASE STUDY</p>
 
@@ -45,7 +46,10 @@
       <div><dt>ROLE</dt><dd style="white-space:nowrap">UX Design, UI<br>Design, Illustration</dd></div>
       <div><dt>TOOLS</dt><dd style="width:99px">Figma, Adobe<br>Illustrator, Procreate</dd></div>
     </dl>
+   </div>
   </header>
+
+  <div class="frame">
 
   <!-- ============ Problem ============ -->
   <section class="problem">
@@ -67,7 +71,7 @@
       <figure class="persona__photo abs">
         <img class="cover" src="assets/analog/persona-michael.png" alt="Persona sketch of Michael, a smiling third grader">
       </figure>
-      <p class="caption abs" style="left:87px; top:244px; width:252px">Persona sketch of Michael</p>
+      <p class="caption abs" style="--x:87px; --f:0.3; top:244px; width:252px">Persona sketch of Michael</p>
       <ul class="persona__list abs">
         <li><h3>Third grader in Sparks</h3><p>Lives with his mom, dad, and five-year-old sister Mary.</p></li>
         <li><h3>Two hours of screen time a night</h3><p>School every weekday, baseball practice right after, leading to less free time than the average kid.</p></li>
@@ -102,11 +106,11 @@
 
   <!-- ============ Design style ============ -->
   <section class="style">
-    <h2 class="section-title" style="margin-left:119px">Design Style</h2>
+    <h2 class="section-title" style="margin-left:calc(119px + var(--sp) / 2)">Design Style</h2>
 
     <div class="traits">
-      <div class="trait abs" style="left:176px; width:129px; padding-right:27px"><span style="width:64px; text-align:center">Friendly</span></div>
-      <div class="trait abs" style="left:338px; width:124px; padding-right:25px"><span style="width:57px">Simple</span></div>
+      <div class="trait abs" style="--x:176px; --f:0.4; width:129px; padding-right:27px"><span style="width:64px; text-align:center">Friendly</span></div>
+      <div class="trait abs" style="--x:338px; --f:0.6; width:124px; padding-right:25px"><span style="width:57px">Simple</span></div>
     </div>
 
     <div class="palette">
@@ -147,12 +151,12 @@
     </div>
     <p class="caption characters__caption">GIF · Sliding animation of all illustrated characters</p>
 
-    <h3 class="subhead" style="margin:42px 0 0 118px">Pop-up Modals</h3>
+    <h3 class="subhead" style="margin:42px 0 0 calc(118px + var(--sp) / 2)">Pop-up Modals</h3>
     <p class="body-text modals__text">Pop-up modals were crucial when it came to the development of the game. They are simple and keep users from straying too far off track, which is critical when the users are young and still figuring the world out. A child is more likely to go out of their way to click on buttons they shouldn’t click yet compared to adults, so making everything simple to follow, yet unbreakable in their wires was really important. I developed a series of modals to ensure interactive flows were not able to be broken.</p>
 
     <!-- Modal examples -->
     <div class="modals">
-      <figure class="modal-fig abs" style="left:68px; top:0; width:226.336px">
+      <figure class="modal-fig abs" style="--x:68px; --f:0.25; top:0; width:226.336px">
         <div class="modal modal--locked">
           <div class="modal__badge-wrap" style="height:90.122px; width:79.803px; padding:8.943px 21.327px 8.943px 0">
             <div class="badge" style="width:63.292px; height:72.235px">
@@ -170,7 +174,7 @@
         <figcaption class="caption modal-fig__cap">Pop-up Modal · Locked Level</figcaption>
       </figure>
 
-      <figure class="modal-fig abs" style="left:321px; top:0; width:230.598px">
+      <figure class="modal-fig abs" style="--x:321px; --f:0.75; top:0; width:230.598px">
         <div class="modal modal--picture">
           <div class="modal__text" style="width:143.651px; height:75.606px; text-align:center">
             <p class="modal__title" style="font-size:15.121px; line-height:22.682px">Picture Required</p>
@@ -185,7 +189,7 @@
         <figcaption class="caption modal-fig__cap">Pop-up Modal · Picture Required</figcaption>
       </figure>
 
-      <figure class="modal-fig abs" style="left:68px; top:135px; width:253.096px; gap:7px">
+      <figure class="modal-fig abs" style="--x:68px; --f:0.25; top:135px; width:253.096px; gap:7px">
         <div class="modal modal--completed">
           <div class="modal__badge-wrap" style="padding:8.546px 0 8.546px 13.148px">
             <div class="badge" style="width:59.823px; height:69.026px">
@@ -206,7 +210,7 @@
         <figcaption class="caption modal-fig__cap">Pop-up Modal · Level Completes</figcaption>
       </figure>
 
-      <figure class="modal-fig abs" style="left:347px; top:129px; width:230.496px">
+      <figure class="modal-fig abs" style="--x:347px; --f:0.75; top:129px; width:230.496px">
         <div class="modal modal--skip">
           <div class="modal__text" style="width:121.672px; height:77.84px; text-align:center">
             <p class="modal__title" style="font-size:15.115px; line-height:22.672px">Are you Sure?</p>
@@ -225,73 +229,73 @@
 
   <!-- ============ Layout & structure (main flow) ============ -->
   <section class="collage" style="height:561px">
-    <h2 class="section-title abs" style="left:40px; top:0; width:560px">Layout and Structure</h2>
-    <p class="body-text abs" style="left:125px; top:55px; width:390px; color:#383838">I knew since the beginning that I wanted to include different levels, the ability to take a picture of your work, and the rewards for finishing. This is the most important element of the game and follows the main user flow I sketched out at the beginning.</p>
+    <h2 class="section-title abs" style="--x:40px; --f:0.5; top:0; width:560px">Layout and Structure</h2>
+    <p class="body-text abs" style="--x:125px; --f:0.5; top:55px; width:390px; color:#383838">I knew since the beginning that I wanted to include different levels, the ability to take a picture of your work, and the rewards for finishing. This is the most important element of the game and follows the main user flow I sketched out at the beginning.</p>
 
-    <img class="abs" src="assets/analog/screen-level-completed.png" alt="“Level Completed” screen" style="left:364.5px; top:125px; width:304px; height:418px; object-fit:cover">
-    <img class="abs" src="assets/analog/screen-camera.png" alt="Camera screen" style="left:168.5px; top:126px; width:303.02px; height:417px; object-fit:cover">
-    <img class="abs" src="assets/analog/screen-question.png" alt="Question screen" style="left:-30px; top:125px; width:304px; height:418px; object-fit:cover">
+    <img class="abs" src="assets/analog/screen-level-completed.png" alt="“Level Completed” screen" style="--x:364.5px; --f:1; top:125px; width:304px; height:418px; object-fit:cover">
+    <img class="abs" src="assets/analog/screen-camera.png" alt="Camera screen" style="--x:168.5px; --f:0.5; top:126px; width:303.02px; height:417px; object-fit:cover">
+    <img class="abs" src="assets/analog/screen-question.png" alt="Question screen" style="--x:-30px; --f:0; top:125px; width:304px; height:418px; object-fit:cover">
 
-    <img class="abs" src="assets/analog/arrow-1.svg" alt="" width="51.5" height="22.0919" style="left:180px; top:323.95px">
-    <img class="abs" src="assets/analog/arrow-2.svg" alt="" width="52.5" height="22.0919" style="left:373px; top:323.95px">
+    <img class="abs" src="assets/analog/arrow-1.svg" alt="" width="51.5" height="22.0919" style="--x:180px; --f:0.5; top:323.95px">
+    <img class="abs" src="assets/analog/arrow-2.svg" alt="" width="52.5" height="22.0919" style="--x:373px; --f:1; top:323.95px">
 
-    <p class="caption abs" style="left:47px; top:508px">Question Screen</p>
-    <p class="caption abs" style="left:247px; top:508px">Camera Screen</p>
-    <p class="caption abs" style="left:441px; top:508px">“Level Completed” Screen</p>
+    <p class="caption abs" style="--x:47px; --f:0; top:508px">Question Screen</p>
+    <p class="caption abs" style="--x:247px; --f:0.5; top:508px">Camera Screen</p>
+    <p class="caption abs" style="--x:441px; --f:1; top:508px">“Level Completed” Screen</p>
   </section>
 
   <!-- ============ World map ============ -->
   <section class="collage" style="height:905px">
-    <div class="body-text abs" style="left:129px; top:0; width:391px; color:#383838">
+    <div class="body-text abs" style="--x:129px; --f:0.5; top:0; width:391px; color:#383838">
       <p>From there, I was able to lay out additional elements based around the main user flow. A world map was developed to house all of the levels and to make the progression more clear in a visual state.</p>
       <p>The map screen is scrollable and you can see all of the levels you completed, the level that is in progress, and the levels that are locked by scrolling up or down. This was designed purposely for the option that levels could be infinite or finite, whenever that is decided by the designer later on. The forest illustration also contributed to the simple and friendly feel of the game.</p>
     </div>
 
-    <img class="abs" src="assets/analog/screen-world-map.png" alt="World map screen" style="left:-39px; top:175px; width:427px; height:588px; object-fit:cover">
-    <img class="abs" src="assets/analog/screen-world-map-scrolled.png" alt="World map screen, scrolled" style="left:252px; top:175px; width:427px; height:588px; object-fit:cover">
+    <img class="abs" src="assets/analog/screen-world-map.png" alt="World map screen" style="--x:-39px; --f:0.2; top:175px; width:427px; height:588px; object-fit:cover">
+    <img class="abs" src="assets/analog/screen-world-map-scrolled.png" alt="World map screen, scrolled" style="--x:252px; --f:0.8; top:175px; width:427px; height:588px; object-fit:cover">
 
-    <img class="abs" src="assets/analog/arrow-down.svg" alt="" width="55" height="22.0919" style="left:293.25px; top:449.7px; transform:rotate(-90deg)">
+    <img class="abs" src="assets/analog/arrow-down.svg" alt="" width="55" height="22.0919" style="--x:293.25px; --f:0.5; top:449.7px; transform:rotate(-90deg)">
 
-    <p class="caption abs" style="left:71px; top:714px">World Map Screen</p>
-    <p class="caption abs" style="left:361px; top:714px">World Map Screen Scrolled</p>
+    <p class="caption abs" style="--x:71px; --f:0.2; top:714px">World Map Screen</p>
+    <p class="caption abs" style="--x:361px; --f:0.8; top:714px">World Map Screen Scrolled</p>
 
-    <p class="body-text abs" style="left:120px; top:775px; width:400px; color:#383838">Once the main flow was established, it was much easier to add add-itional elements from there to make the game more fleshed out. I de-veloped a series of icons at the bottom of the world map screen where the user can click on them and find additional screens. These icons lead to a Daily Challenge screen, a Digital Archive screen, a Re-wards screen, and a Game Settings/Profile Screen.</p>
+    <p class="body-text abs" style="--x:120px; --f:0.5; top:775px; width:400px; color:#383838">Once the main flow was established, it was much easier to add add-itional elements from there to make the game more fleshed out. I de-veloped a series of icons at the bottom of the world map screen where the user can click on them and find additional screens. These icons lead to a Daily Challenge screen, a Digital Archive screen, a Re-wards screen, and a Game Settings/Profile Screen.</p>
   </section>
 
   <!-- ============ Additional screens ============ -->
   <section class="collage" style="height:1555px">
-    <img class="abs" src="assets/analog/screen-rewards.png" alt="Rewards screen" style="left:13px; top:771px; width:337px; height:463px; object-fit:cover">
-    <p class="caption abs cap10" style="left:97px; top:1196px">Rewards Screen</p>
+    <img class="abs" src="assets/analog/screen-rewards.png" alt="Rewards screen" style="--x:13px; --f:0.15; top:771px; width:337px; height:463px; object-fit:cover">
+    <p class="caption abs cap10" style="--x:97px; --f:0.15; top:1196px">Rewards Screen</p>
 
-    <img class="abs" src="assets/analog/screen-profile.png" alt="Profile screen" style="left:283px; top:1075px; width:337px; height:464px; object-fit:cover">
-    <p class="caption abs cap10" style="left:365px; top:1501px">Profile Screen</p>
+    <img class="abs" src="assets/analog/screen-profile.png" alt="Profile screen" style="--x:283px; --f:0.85; top:1075px; width:337px; height:464px; object-fit:cover">
+    <p class="caption abs cap10" style="--x:365px; --f:0.85; top:1501px">Profile Screen</p>
 
-    <img class="abs" src="assets/analog/screen-daily-challenge.png" alt="Daily Challenge screen" style="left:13px; top:0; width:337px; height:464px; object-fit:cover">
-    <p class="caption abs cap10" style="left:100px; top:427px">Daily Challenge Screen</p>
+    <img class="abs" src="assets/analog/screen-daily-challenge.png" alt="Daily Challenge screen" style="--x:13px; --f:0.15; top:0; width:337px; height:464px; object-fit:cover">
+    <p class="caption abs cap10" style="--x:100px; --f:0.15; top:427px">Daily Challenge Screen</p>
 
-    <img class="abs" src="assets/analog/screen-digital-archive.png" alt="Digital Archive screen" style="left:286px; top:305px; width:337px; height:463px; object-fit:cover">
-    <p class="caption abs cap10" style="left:371px; top:731px">Digital Archive Screen</p>
+    <img class="abs" src="assets/analog/screen-digital-archive.png" alt="Digital Archive screen" style="--x:286px; --f:0.85; top:305px; width:337px; height:463px; object-fit:cover">
+    <p class="caption abs cap10" style="--x:371px; --f:0.85; top:731px">Digital Archive Screen</p>
 
-    <h3 class="subhead abs" style="left:317px; top:52px">Daily Challenge</h3>
-    <span class="bar abs" style="left:320px; top:89px; height:142px"></span>
-    <p class="body-text abs" style="left:342px; top:88px; width:203px; color:#383838">The Daily Challenge screen is a screen I designed to have a newly generated question be asked for every 24 hours the user open the app. This is an opportunity for the user to answer a question to get a daily reward bonus and to develop a streak for more rewards.</p>
+    <h3 class="subhead abs" style="--x:317px; --f:0.75; top:52px">Daily Challenge</h3>
+    <span class="bar abs" style="--x:320px; --f:0.75; top:89px; height:142px"></span>
+    <p class="body-text abs" style="--x:342px; --f:0.75; top:88px; width:203px; color:#383838">The Daily Challenge screen is a screen I designed to have a newly generated question be asked for every 24 hours the user open the app. This is an opportunity for the user to answer a question to get a daily reward bonus and to develop a streak for more rewards.</p>
 
-    <h3 class="subhead abs" style="left:320px; top:824px">Rewards</h3>
-    <span class="bar abs" style="left:322px; top:859px; height:142px"></span>
-    <p class="body-text abs" style="left:344px; top:858px; width:203px; color:#383838">The Rewards screen was essential, as the entire game is based on the gratification a child may get when finishing something and getting a reward. Here, you can use the coins and gems you achieve in the levels to buy extra rewards like characters or backgrounds.</p>
+    <h3 class="subhead abs" style="--x:320px; --f:0.75; top:824px">Rewards</h3>
+    <span class="bar abs" style="--x:322px; --f:0.75; top:859px; height:142px"></span>
+    <p class="body-text abs" style="--x:344px; --f:0.75; top:858px; width:203px; color:#383838">The Rewards screen was essential, as the entire game is based on the gratification a child may get when finishing something and getting a reward. Here, you can use the coins and gems you achieve in the levels to buy extra rewards like characters or backgrounds.</p>
 
-    <h3 class="subhead abs" style="left:209px; top:510px">Digital Archive</h3>
-    <span class="bar abs" style="left:315px; top:543px; height:176px"></span>
-    <p class="body-text abs" style="left:104px; top:541px; width:193px; text-align:right; color:#383838">The Digital Archive screen is a screen dedicated to all of the player’s stats. This includes accuracy, how many hours were put in, and overall performace sumaries. It was also important to include an element where photos of the child's real handwriting are saved as a collection he can look back on, add to, or delete from.</p>
+    <h3 class="subhead abs" style="--x:209px; --f:0.25; top:510px">Digital Archive</h3>
+    <span class="bar abs" style="--x:315px; --f:0.25; top:543px; height:176px"></span>
+    <p class="body-text abs" style="--x:104px; --f:0.25; top:541px; width:193px; text-align:right; color:#383838">The Digital Archive screen is a screen dedicated to all of the player’s stats. This includes accuracy, how many hours were put in, and overall performace sumaries. It was also important to include an element where photos of the child's real handwriting are saved as a collection he can look back on, add to, or delete from.</p>
 
-    <h3 class="subhead abs" style="left:233px; top:1307px">User Profile</h3>
-    <span class="bar abs" style="left:317px; top:1337px; height:123px"></span>
-    <p class="body-text abs" style="left:105px; top:1334px; width:193px; text-align:right; color:#383838">The Profile screen is for all the nitty-gritty options the players can choose from to make their user’s experience more enjoyable or personalized. This includes game achievements, game settings, and a start over option.</p>
+    <h3 class="subhead abs" style="--x:233px; --f:0.25; top:1307px">User Profile</h3>
+    <span class="bar abs" style="--x:317px; --f:0.25; top:1337px; height:123px"></span>
+    <p class="body-text abs" style="--x:105px; --f:0.25; top:1334px; width:193px; text-align:right; color:#383838">The Profile screen is for all the nitty-gritty options the players can choose from to make their user’s experience more enjoyable or personalized. This includes game achievements, game settings, and a start over option.</p>
   </section>
 
   <!-- ============ Conclusion ============ -->
   <section class="conclusion">
-    <h2 class="section-title" style="margin-left:117px">In Conclusion</h2>
+    <h2 class="section-title">In Conclusion</h2>
     <div class="body-text conclusion__text">
       <p>There are always more improvements to make, but at the point where I finished, I figured that the app was developed enough where additions or changes could be made with relative ease. Users reported that levels were comprehensive and simple, visual and written language was easy to follow, and most importantly, it successfully filled in the gap in the market.</p>
       <p>My personas’ problem is being solved. Michael now has a game he can play that satisfies his urge to hold a screen and doesn’t bore him, yet teaches him how to improve his handwriting so that he can get better grades on his assignment. He wants to continue because the reward aspect entices him to come back, and his parents and teacher are satisfied with his performance, providing an external gratification for him to keep going.</p>
@@ -301,6 +305,8 @@
       <p style="width:371px">The most important next step is testing with real kids, because my persona is built on guesses. Knowing whether an eight year old will actually put the phone down, pick up a pencil, and come back to take a photo, since the whole app depends on that, is crucial if I want to continue developing Cursive Quest.</p>
     </div>
   </section>
+
+  </div><!-- /.frame -->
 
   <footer class="footer">
     <p class="footer__name">Cursive Quest</p>

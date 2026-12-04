@@ -1,6 +1,9 @@
 /* Shared base for the case-study pages.
    Both Figma artboards are 640px wide; pages are built at that size
-   and scaled up/down with `zoom` so every measurement matches the design. */
+   and scaled up/down with `zoom` so every measurement matches the design.
+   On wider screens the page stretches to the full window: backgrounds run
+   edge to edge, paragraphs keep their size, and figures spread out / grow
+   (see --sp and --z below). */
 
 *,
 *::before,
@@ -10,6 +13,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -41,10 +49,24 @@ a {
 
 .page {
   position: relative;
-  width: 640px;
+  width: 100%;
+  min-width: 640px;
   margin: 0 auto;
   overflow: hidden;
   background: #f8f8f8;
+  container-type: inline-size;
+  /* Horizontal padding that keeps content in a centered column of at most 840px */
+  --pad: max(40px, calc((100% - 840px) / 2));
+}
+
+/* --z: how much figures and screenshots grow once the page is wider than the
+   original 640px artboard. Paragraph text is never scaled by it. */
+@container (min-width: 720px) { .page > * { --z: 1.12; } }
+@container (min-width: 800px) { .page > * { --z: 1.25; } }
+@container (min-width: 880px) { .page > * { --z: 1.35; } }
+
+.grow {
+  zoom: var(--z, 1);
 }
 
 @media (max-width: 639px) { .page { zoom: 0.9; } }

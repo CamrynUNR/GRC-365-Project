@@ -35,17 +35,18 @@
   width: 400px;
 }
 
-/* Headings in the design are indented with leading spaces; this reproduces that offset. */
+/* Headings in the design are indented with leading spaces; this lines them up
+   with the left edge of the centered 400px paragraphs. */
 .k-indent {
-  padding-left: 78px;
+  padding-left: calc((100% - 400px) / 2 - 2px);
 }
 
 .k-section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
 }
 
 .k-row {
@@ -148,8 +149,8 @@
 .k-hero {
   display: flex;
   flex-direction: column;
-  height: 590px;
-  padding: 28px 40px 36px;
+  min-height: 590px;
+  padding: 28px var(--pad) 36px;
   overflow: hidden;
   background: linear-gradient(137.34deg, var(--navy) 8.333%, var(--slate) 61.47%, var(--forest) 101.42%);
 }
@@ -296,8 +297,9 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  width: 593px;
-  margin: 0;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
   padding-top: 32px;
 }
 
@@ -324,7 +326,7 @@
 }
 
 .k-stripe {
-  width: 640px;
+  width: 100%;
   height: 13px;
 }
 
@@ -334,14 +336,14 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  height: 336px;
-  padding: 32px 40px;
+  min-height: 336px;
+  padding: 32px var(--pad);
 }
 
 /* ---------- What exists ---------- */
 .k-exists {
   gap: 20px;
-  height: 232px;
+  min-height: 232px;
   padding-top: 16px;
   padding-bottom: 40px;
 }
@@ -372,7 +374,7 @@
 }
 
 .k-pull p {
-  width: 496px;
+  max-width: 560px;
   font-weight: 600;
   font-size: 15px;
   line-height: 1.4;
@@ -386,8 +388,8 @@
   align-items: center;
   justify-content: center;
   gap: 37px;
-  height: 767px;
-  padding: 42px 40px 56px;
+  min-height: 767px;
+  padding: 42px var(--pad) 56px;
 }
 
 .k-style > .section-title {
@@ -506,6 +508,7 @@
   align-items: center;
   gap: 24px;
   width: 100%;
+  max-width: 640px;
 }
 
 .k-hierarchy__demo {
@@ -625,7 +628,6 @@
 /* ---------- Wireframes ---------- */
 .k-wireframes {
   gap: 24px;
-  height: 1001px;
   padding-top: 6px;
   padding-bottom: 48px;
 }
@@ -634,14 +636,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  align-self: center;
   width: 560px;
-  height: 619px;
 }
 
 /* ---------- The screens ---------- */
 .k-screens {
   gap: 36px;
-  height: 1856px;
   padding-top: 10px;
   padding-bottom: 48px;
 }
@@ -649,6 +650,12 @@
 /* Screen write-ups span the full column so their 400px body text centers */
 .k-screens .k-col {
   align-self: stretch;
+}
+
+/* Screenshot rows sit in the middle of the (possibly wider) column */
+.k-screens > .k-row,
+.k-shots {
+  align-self: center;
 }
 
 .k-screens__intro {
@@ -663,8 +670,7 @@
   display: flex;
   flex-direction: column;
   gap: 27px;
-  height: 1401px;
-  padding: 15px 40px 48px;
+  padding: 15px var(--pad) 48px;
 }
 
 .k-fifth__intro {
@@ -685,7 +691,7 @@
 
 .k-claude-pair {
   position: relative;
-  width: 100%;
+  width: 560px;
   height: 384px;
   overflow: hidden;
 }
@@ -695,8 +701,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  height: 440px;
-  padding: 0 40px 56px;
+  padding: 0 var(--pad) 56px;
 }
 
 /* ---------- Footer ---------- */
@@ -705,7 +710,7 @@
   align-items: center;
   justify-content: space-between;
   height: 78px;
-  padding: 28px 40px;
+  padding: 28px var(--pad);
   background: linear-gradient(176.04deg, var(--navy) 8.333%, var(--slate) 68.689%, var(--forest) 121.83%);
   color: var(--bright);
   white-space: nowrap;
@@ -721,4 +726,20 @@
   font-weight: 500;
   font-size: 9px;
   line-height: normal;
+}
+
+/* ---------- Wider screens: more breathing room ---------- */
+@container (min-width: 720px) {
+  .k-hero__title { padding-top: 40px; }
+  .k-hero__mockup { padding-top: 40px; }
+  .k-persona { padding-top: 48px; padding-bottom: 48px; }
+  .k-proposal { padding-top: 56px; padding-bottom: 64px; }
+  .k-style { gap: 52px; padding-top: 64px; padding-bottom: 72px; }
+  .k-wireframes { gap: 36px; padding-bottom: 64px; }
+  .k-wire-pair { gap: 24px; }
+  .k-screens { gap: 56px; padding-bottom: 64px; }
+  .k-screens > .k-row { gap: 40px !important; }
+  .k-fifth { gap: 40px; padding-bottom: 64px; }
+  .k-fifth__body { gap: 52px; }
+  .k-conclusion { padding-top: 16px; padding-bottom: 72px; }
 }
