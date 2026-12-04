@@ -263,16 +263,16 @@
 }
 
 .flow-chart {
-  width: calc(560px + var(--sp));
-  aspect-ratio: 560 / 278;
-  margin: 30px 0 0 39px;
+  width: 560px;
+  height: 278px;
+  margin: 30px 0 0 calc(39px + var(--sp) / 2);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.35);
 }
 
 .flow-chart__caption {
-  margin: 8px 0 0 40px;
+  margin: 8px 0 0 calc(40px + var(--sp) / 2);
 }
 
 .divider {
@@ -604,7 +604,6 @@
   .divider { margin-top: 48px; }
   .style > .section-title { margin-top: 48px; }
   .palette { margin-top: 64px; }
-  .collage { margin-top: 32px; }
   .conclusion { margin-top: 48px; }
   .footer { margin-top: 96px; }
 }
