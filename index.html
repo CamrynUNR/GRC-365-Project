@@ -22,42 +22,91 @@
   </nav>
 </header>
 
-<main>
+<main class="home">
   <section class="home-hero">
-    <h1 class="sr-only">Portfolio</h1>
-    <img src="assets/portfolio/portfolio-title.png" alt="Portfolio">
+    <div class="home-hero__inner">
+      <p class="home-hero__welcome">WELCOME TO MY</p>
+      <h1 class="sr-only">Portfolio</h1>
+      <img src="assets/portfolio/portfolio-title.png" alt="Portfolio">
+    </div>
   </section>
 
-  <div class="ticker" role="img" aria-label="UX/UI design, illustration, visual design, branding">
-    <div class="ticker__track">
-      <span>UX/UI DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span>ILLUSTRATION</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span>VISUAL DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span>BRANDING</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span aria-hidden="true">UX/UI DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span aria-hidden="true">ILLUSTRATION</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span aria-hidden="true">VISUAL DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
-      <span aria-hidden="true">BRANDING</span><span class="ticker__star" aria-hidden="true">✦</span>
+  <div class="home-band">
+    <div class="ticker" role="img" aria-label="UX/UI design, illustration, visual design, branding">
+      <div class="ticker__track">
+        <span>UX/UI DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span>ILLUSTRATION</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span>VISUAL DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span>BRANDING</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span aria-hidden="true">UX/UI DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span aria-hidden="true">ILLUSTRATION</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span aria-hidden="true">VISUAL DESIGN</span><span class="ticker__star" aria-hidden="true">✦</span>
+        <span aria-hidden="true">BRANDING</span><span class="ticker__star" aria-hidden="true">✦</span>
+      </div>
+    </div>
+
+    <section class="about" aria-labelledby="about-title">
+      <div class="about__collage">
+        <img src="assets/portfolio/about-collage.png" alt="Photo of Camryn Piccininni in a lace frame with stars, a button and a vinyl record">
+      </div>
+      <div class="about__content">
+        <div class="about__heading">
+          <h2 class="about__title" id="about-title"><img src="assets/portfolio/heading-about-me.svg" alt="About Me"></h2>
+          <p class="about__hi">Hi, I’m <span>Camryn!</span></p>
+        </div>
+        <div class="about__text">
+          <p class="about__intro">I’m a 3rd year graphic design student who finds inspiration in the little things. Design is about connecting the dots between people, ideas, and possibilities and turning those connections into meaningful experiences.</p>
+          <p class="about__aside">I have a curiosity for everything visual, from typography and layouts to branding and digital design. I like design that makes you stop scrolling, because there is something worth noticing.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="details">
+      <div class="details__main">
+        <dl class="facts">
+          <div>
+            <dt>Based In</dt>
+            <dd>LAS VEGAS | RENO</dd>
+          </div>
+          <span class="facts__rule" aria-hidden="true"></span>
+          <div>
+            <dt>Open To</dt>
+            <dd>FREELANCE / INTERNSHIPS /<br>COLLABORATIONS</dd>
+          </div>
+        </dl>
+
+        <section class="skills-block" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <ul class="skills">
+            <li><img src="assets/portfolio/skill-illustrator.png" alt=""><span>Illustrator</span></li>
+            <li><img src="assets/portfolio/skill-indesign.png" alt=""><span>Indesign</span></li>
+            <li><img src="assets/portfolio/skill-photoshop.png" alt=""><span>Photoshop</span></li>
+            <li><img class="skills__figma" src="assets/portfolio/skill-figma.png" alt=""><span>Figma</span></li>
+            <li><img src="assets/portfolio/skill-procreate.png" alt=""><span>Procreate</span></li>
+            <li><img class="skills__powerpoint" src="assets/portfolio/skill-powerpoint.png" alt=""><span>Powerpoint</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="details__side">
+        <section aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <ul class="resume-list">
+            <li><strong>Bachelors of Fine Arts -</strong><span>University of Nevada, Reno</span><time>Fall 2024 - May 2028</time></li>
+          </ul>
+        </section>
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <ul class="resume-list">
+            <li><strong>Graphic Designer</strong><span>Programming &amp; Marketing Team for University</span><time>Jan 2026 - Present</time></li>
+            <li><strong>Media Production</strong><span>Bigfoot Hoops - Las Vegas</span><time>Jun 2024 - Present</time></li>
+            <li><strong>Freelance Illustrator / Designer</strong><time>Jan 2024 - Present</time></li>
+            <li><strong>Muralist</strong><time>Mar 2020 - Present</time></li>
+          </ul>
+        </section>
+      </div>
     </div>
   </div>
-
-  <section class="about" aria-labelledby="about-title">
-    <img class="about__portrait" src="assets/portfolio/portrait.png" alt="Portrait of Camryn Piccininni">
-    <div class="about__content">
-      <h2 class="about__hi" id="about-title"><img src="assets/portfolio/heading-hi-camryn.svg" alt="Hi, I'm Camryn."></h2>
-      <p class="about__intro">I’m a 3rd year graphic design student who finds inspiration in the little things. Design is about connecting the dots between people, ideas, and possibilities and turning those connections into meaningful experiences.</p>
-      <p class="about__aside">When I’m not on my laptop, I’m probably on my iPad, drawing. Or my phone, listening to music. Or my TV, watching movies.</p>
-      <h3 class="about__skills-title">Skills:</h3>
-      <ul class="skills">
-          <li><img src="assets/portfolio/skill-illustrator.png" alt="">Adobe Illustrator</li>
-          <li><img src="assets/portfolio/skill-indesign.png" alt="">Adobe Indesign</li>
-          <li><img src="assets/portfolio/skill-photoshop.png" alt="">Adobe Photoshop</li>
-          <li><img class="skills__figma" src="assets/portfolio/skill-figma.png" alt="">Figma</li>
-          <li><img src="assets/portfolio/skill-procreate.png" alt="">Procreate</li>
-          <li><img src="assets/portfolio/skill-powerpoint.png" alt="">Powerpoint</li>
-      </ul>
-    </div>
-  </section>
 
   <section class="pf-toc" aria-labelledby="toc-title">
     <h2 id="toc-title"><img src="assets/portfolio/heading-contents.svg" alt="Contents"></h2>
