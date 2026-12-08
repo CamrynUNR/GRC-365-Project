@@ -1,4 +1,4 @@
-/* Portfolio pages: Home, My Projects, Work and Resume.
+/* Portfolio pages: Home, Case Studies (projects.html), My Projects (work.html) and Resume.
    Built from the 1440px-wide Figma frames. Every measurement is written in
    design pixels times --u, so the layout scales with the window exactly like
    the frame (and stops growing past 1440px). Below 760px the layouts stack. */
@@ -64,9 +64,7 @@ a {
 }
 
 .pf-btn:focus-visible,
-.pf-toc a:focus-visible,
-.pf-tag:focus-visible,
-.pf-link:focus-visible {
+.pf-toc a:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
@@ -87,14 +85,21 @@ a {
 }
 
 .pf-footer__display {
-  font-weight: 700;
-  font-size: calc(96 * var(--u));
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: #f3ecc0;
-  text-align: center;
-  white-space: nowrap;
+  width: calc(555 * var(--u));
+  height: calc(58 * var(--u));
 }
+
+/* Lettering exported from Figma; offsets place the glyphs inside the 555×58 text box */
+.pf-footer__display img {
+  width: calc(551.23 * var(--u));
+  height: calc(47.62 * var(--u));
+  margin: calc(-1.98 * var(--u)) 0 0 calc(1.12 * var(--u));
+}
+
+/* Home footer colours */
+.pf-footer--home .pf-footer__row { color: var(--cream); }
+.pf-footer--home .pf-footer__socials { color: #e7c6bd; }
+.pf-footer--home .pf-footer__copy { color: var(--cream); }
 
 .pf-footer__rule {
   width: 100%;
@@ -270,33 +275,33 @@ a {
 .home-hero {
   display: flex;
   justify-content: center;
-  padding-top: calc(75 * var(--u));
+  padding: calc(75 * var(--u)) 0;
 }
 
 .home-hero img {
-  width: calc(1144 * var(--u));
-  height: calc(591 * var(--u));
+  width: calc(996 * var(--u));
+  height: calc(471 * var(--u));
   object-fit: cover;
 }
 
 .ticker {
   overflow: hidden;
-  padding: calc(24 * var(--u)) 0;
+  padding: calc(13.782 * var(--u)) 0;
   background: var(--maroon);
 }
 
 .ticker__track {
   display: flex;
   align-items: center;
-  gap: calc(36 * var(--u));
+  gap: calc(20.673 * var(--u));
   width: max-content;
-  padding-left: calc(48 * var(--u));
+  padding-left: calc(27.564 * var(--u));
   animation: ticker 24s linear infinite;
 }
 
 .ticker__track span {
   font-weight: 700;
-  font-size: calc(44 * var(--u));
+  font-size: calc(25.267 * var(--u));
   line-height: normal;
   letter-spacing: -0.02em;
   color: #fff;
@@ -304,7 +309,7 @@ a {
 }
 
 .ticker__track .ticker__star {
-  font-size: calc(36 * var(--u));
+  font-size: calc(20.673 * var(--u));
   color: #e7c6bd;
 }
 
@@ -317,15 +322,17 @@ a {
   display: flex;
   justify-content: center;
   gap: calc(72 * var(--u));
+  align-items: flex-start;
+  min-height: calc(864 * var(--u));
   padding: calc(96 * var(--u)) calc(87 * var(--u)) calc(128 * var(--u)) calc(78 * var(--u));
   background: var(--butter);
 }
 
 .about__portrait {
   flex-shrink: 0;
-  width: calc(451 * var(--u));
-  height: calc(568 * var(--u));
-  border-radius: calc(24 * var(--u));
+  width: calc(402.219 * var(--u));
+  height: calc(506.564 * var(--u));
+  border-radius: calc(21.404 * var(--u));
   object-fit: cover;
   object-position: bottom;
 }
@@ -333,26 +340,36 @@ a {
 .about__content {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: calc(36 * var(--u));
-  width: calc(752 * var(--u));
+  min-width: 0;
 }
 
+/* "Hi, I'm Camryn." lettering; offsets place the glyphs inside the 406×61 text box */
 .about__hi {
-  font-weight: 700;
-  font-size: calc(64 * var(--u));
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  width: calc(406 * var(--u));
+  height: calc(61 * var(--u));
 }
 
-.about__hi span {
-  color: var(--maroon);
+.about__hi img {
+  width: calc(399.28 * var(--u));
+  height: calc(62.71 * var(--u));
+  margin: calc(6.87 * var(--u)) 0 0 calc(3.79 * var(--u));
 }
 
-.about__intro {
+.about__intro,
+.about__aside {
   font-weight: 500;
   font-size: calc(26 * var(--u));
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+/* One empty line (26px × 1.3) separates it from the intro, as in the design */
+.about__aside {
+  margin-top: calc(33.8 * var(--u) - 36 * var(--u));
+  font-weight: 400;
+  color: var(--brown);
 }
 
 .about__skills-title {
@@ -365,30 +382,32 @@ a {
 
 .skills {
   display: grid;
-  grid-template-columns: calc(390 * var(--u)) auto;
-  row-gap: calc(36 * var(--u));
+  grid-template-columns: calc(297.532 * var(--u)) auto;
+  row-gap: calc(25.144 * var(--u));
   list-style: none;
 }
 
 .skills li {
   display: flex;
   align-items: center;
-  gap: calc(44 * var(--u));
-  font-size: calc(24 * var(--u));
+  gap: calc(30.731 * var(--u));
+  font-size: calc(16.762 * var(--u));
   line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #000;
 }
 
 .skills img {
-  width: calc(92 * var(--u));
-  height: calc(92 * var(--u));
+  width: calc(64.256 * var(--u));
+  height: calc(64.256 * var(--u));
   object-fit: cover;
 }
 
 /* The Figma icon has extra padding baked in, so it is drawn larger */
 .skills img.skills__figma {
-  width: calc(108 * var(--u));
-  height: calc(108 * var(--u));
-  margin: calc(-8 * var(--u));
+  width: calc(75.431 * var(--u));
+  height: calc(75.431 * var(--u));
+  margin: calc(-5.588 * var(--u));
 }
 
 .pf-toc {
@@ -397,11 +416,16 @@ a {
   padding: 0 calc(36.95 * var(--u));
 }
 
+/* "Contents" lettering; offsets place the glyphs inside the 233×61 text box */
 .pf-toc h2 {
-  font-weight: 700;
-  font-size: calc(64 * var(--u));
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  width: calc(233 * var(--u));
+  height: calc(61 * var(--u));
+}
+
+.pf-toc h2 img {
+  width: calc(230.22 * var(--u));
+  height: calc(46.02 * var(--u));
+  margin: calc(1.69 * var(--u)) 0 0 calc(1.28 * var(--u));
 }
 
 .pf-toc ol {
@@ -417,7 +441,7 @@ a {
 
 .pf-toc a {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: calc(18.47 * var(--u));
   padding: calc(23.09 * var(--u)) calc(12.32 * var(--u));
   transition: background 0.15s ease, padding 0.2s ease;
@@ -432,7 +456,8 @@ a {
   width: calc(49.27 * var(--u));
   font-weight: 600;
   font-size: max(10px, calc(13.86 * var(--u)));
-  color: var(--orange);
+  color: var(--maroon);
+  text-align: right;
 }
 
 .pf-toc__title {
@@ -455,7 +480,24 @@ a {
 }
 
 /* ======================================================================
-   MY PROJECTS
+   Page title artwork (Case Studies and My Projects pages)
+   ====================================================================== */
+.page-title {
+  object-fit: cover;
+}
+
+.page-title--case-studies {
+  width: calc(986 * var(--u));
+  height: calc(466 * var(--u));
+}
+
+.page-title--my-projects {
+  width: calc(1128 * var(--u));
+  height: calc(534 * var(--u));
+}
+
+/* ======================================================================
+   CASE STUDIES (projects.html)
    ====================================================================== */
 .projects {
   display: flex;
@@ -463,12 +505,6 @@ a {
   align-items: center;
   gap: calc(75 * var(--u));
   padding: calc(75 * var(--u)) 0;
-}
-
-.projects__title {
-  width: calc(1183.06 * var(--u));
-  height: calc(467.66 * var(--u));
-  object-fit: cover;
 }
 
 .projects__rule {
@@ -500,12 +536,23 @@ a {
   left: 0;
   top: 0;
   width: 100%;
-  font-weight: 700;
-  font-size: calc(117.31 * var(--u));
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: var(--maroon);
-  text-align: center;
+}
+
+/* Project-name lettering, centred; the top offset matches the glyphs' place in the text box */
+.proj__name img {
+  margin: 0 auto;
+}
+
+.proj--cq .proj__name img {
+  width: calc(687.92 * var(--u));
+  height: calc(107.34 * var(--u));
+  margin-top: calc(-1.18 * var(--u));
+}
+
+.proj--cu .proj__name img {
+  width: calc(503.35 * var(--u));
+  height: calc(119.31 * var(--u));
+  margin-top: calc(-6.92 * var(--u));
 }
 
 .proj__card {
@@ -591,220 +638,51 @@ a {
 }
 
 /* ======================================================================
-   WORK
+   MY PROJECTS (work.html)
    ====================================================================== */
-.work-page {
-  background: #f3f1ec;
-}
-
-.work-head {
+.mp {
   display: flex;
   flex-direction: column;
-  gap: calc(24 * var(--u));
-  padding: calc(56 * var(--u)) calc(48 * var(--u)) calc(24 * var(--u));
+  align-items: center;
+  gap: calc(75 * var(--u));
+  padding: calc(75 * var(--u)) 0;
 }
 
-.work-head__labels {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 500;
-  font-size: max(13px, calc(20 * var(--u)));
-}
-
-.work-head__labels span:last-child {
-  color: #6e6b66;
-}
-
-.work-head h1 {
-  font-weight: 700;
-  font-size: calc(199 * var(--u));
-  line-height: 0.88;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.work-filters {
-  display: flex;
-  gap: 8px;
-  padding-top: calc(16 * var(--u));
-}
-
-.pf-tag {
-  display: inline-flex;
-  padding: 7px 14px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  background: transparent;
-  font-family: inherit;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: normal;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-button.pf-tag {
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-button.pf-tag:hover {
-  background: rgba(17, 17, 17, 0.08);
-}
-
-button.pf-tag[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
-}
-
-.work-list {
-  --c: var(--u); /* cover artwork unit: the cover is 1344 design px wide */
+.mp-list {
   display: flex;
   flex-direction: column;
-  gap: calc(56 * var(--u));
-  padding: calc(48 * var(--u)) calc(48 * var(--u)) calc(128 * var(--u));
+  align-items: center;
+  gap: calc(75 * var(--u));
+  list-style: none;
 }
 
-.work-item {
-  display: flex;
-  flex-direction: column;
-  gap: calc(28 * var(--u));
-}
-
-.work-item[hidden] {
-  display: none;
-}
-
-.work-cover {
-  position: relative;
+/* 3px sand rule between the names */
+.mp-list li + li::before {
+  content: "";
   display: block;
-  height: calc(780 * var(--c));
-  overflow: hidden;
-  border-radius: calc(24 * var(--c));
+  width: calc(1344 * var(--u));
+  height: 3px;
+  margin: 0 auto calc(75 * var(--u));
+  background: var(--sand);
 }
 
-.work-cover > * {
-  position: absolute;
-  transition: transform 0.4s ease;
-}
-
-.work-cover:hover > img {
-  transform: translateY(calc(-8 * var(--c)));
-}
-
-.work-cover--cq {
-  background: linear-gradient(to right, #d8ccff, #ffd7b5);
-}
-
-.work-cover--cu {
-  background: #0f1533;
-}
-
-.work-cover__glow {
-  left: calc(240 * var(--c));
-  top: calc(20 * var(--c));
-  width: calc(1260 * var(--c));
-  height: calc(960 * var(--c));
-}
-
-.work-cover__shot {
-  border-radius: calc(14 * var(--c));
-  box-shadow: 0 calc(30 * var(--c)) calc(60 * var(--c)) rgba(0, 0, 0, 0.35);
-  object-fit: cover;
-}
-
-.work-meta {
+/* Each name sits in a 1438×88 text box; offsets place the glyphs inside it */
+.mp-list h2 {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
+  width: calc(1438 * var(--u));
+  height: calc(88 * var(--u));
 }
 
-.work-meta__title {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(20 * var(--u));
-  white-space: nowrap;
+.mp-name {
+  height: calc(90.21 * var(--u));
+  margin-top: calc(-6.92 * var(--u));
 }
 
-.work-meta__num {
-  font-weight: 600;
-  font-size: max(13px, calc(20 * var(--u)));
-  color: var(--orange);
-}
-
-.work-meta h2 {
-  font-weight: 700;
-  font-size: calc(64 * var(--u));
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.work-meta__details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(20 * var(--u));
-  width: calc(460 * var(--u));
-}
-
-.work-meta__details p {
-  font-size: max(14px, calc(18 * var(--u)));
-  line-height: 1.5;
-}
-
-.work-meta__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pf-link {
-  font-weight: 600;
-  font-size: max(14px, calc(17 * var(--u)));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.pf-link:hover {
-  color: var(--orange);
-}
-
-.work-talk {
-  display: flex;
-  flex-direction: column;
-  gap: calc(40 * var(--u));
-  padding: calc(112 * var(--u)) calc(48 * var(--u)) calc(40 * var(--u));
-  background: var(--ink);
-  color: #fff;
-}
-
-.work-talk__label {
-  font-weight: 500;
-  font-size: max(13px, calc(20 * var(--u)));
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.work-talk__display {
-  font-weight: 700;
-  font-size: calc(218 * var(--u));
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.work-talk__display span {
-  color: var(--orange);
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.work-talk__display:hover span {
-  transform: translate(calc(10 * var(--u)), calc(-10 * var(--u)));
-}
-
-.work-talk .pf-footer__rule {
-  background: rgba(255, 255, 255, 0.2);
-}
+.mp-name--rebranding { width: calc(573.81 * var(--u)); height: calc(118.37 * var(--u)); margin-top: calc(-7.04 * var(--u)); }
+.mp-name--poster { width: calc(1019.88 * var(--u)); }
+.mp-name--illustrations { width: calc(597.14 * var(--u)); }
+.mp-name--mural { width: calc(616.02 * var(--u)); }
 
 /* ======================================================================
    RESUME (placeholder)
@@ -850,7 +728,7 @@ button.pf-tag[aria-pressed="true"] {
   }
 
   .home-hero img,
-  .projects__title {
+  .page-title {
     width: 92vw;
     height: auto;
   }
@@ -871,8 +749,9 @@ button.pf-tag[aria-pressed="true"] {
     width: 100%;
   }
 
-  .about__hi { font-size: 40px; }
-  .about__intro { font-size: 18px; }
+  .about__intro,
+  .about__aside { font-size: 18px; }
+  .about__aside { margin-top: calc(23.4px - 36 * var(--u)); }
   .about__skills-title { font-size: 24px; }
   .skills { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .skills li { gap: 12px; font-size: 15px; }
@@ -880,11 +759,9 @@ button.pf-tag[aria-pressed="true"] {
   .skills img.skills__figma { width: 56px; height: 56px; margin: -4px; }
 
   .pf-toc { width: 100%; padding: 0 24px; }
-  .pf-toc h2 { font-size: 40px; }
   .pf-toc__title { font-size: 26px; }
   .pf-toc__num { width: 28px; }
 
-  .pf-footer__display { font-size: 40px; white-space: normal; }
   .pf-footer__row { flex-direction: column; gap: 12px; }
 
   /* Projects: the layered artboards become a simple column */
@@ -904,7 +781,6 @@ button.pf-tag[aria-pressed="true"] {
     position: static;
   }
 
-  .proj__name { font-size: 52px; }
 
   .proj--cq .proj__card,
   .proj--cu .proj__card {
@@ -948,12 +824,10 @@ button.pf-tag[aria-pressed="true"] {
     font-size: 18px;
   }
 
-  .work-head h1 { font-size: 64px; white-space: normal; }
-  .work-list { --c: calc((100vw - 96 * var(--u)) / 1344); }
-  .work-meta { flex-direction: column; gap: 16px; }
-  .work-meta h2 { font-size: 36px; }
-  .work-meta__details { width: 100%; }
-  .work-talk__display { font-size: 52px; white-space: normal; }
+  .mp-list li + li::before { width: 90vw; }
+  .mp-list h2 { width: 100vw; }
+  .mp-name,
+  .mp-name--rebranding { max-width: 90vw; height: auto; }
 
   .resume h1 { font-size: 56px; }
 }
