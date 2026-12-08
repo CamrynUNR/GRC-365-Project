@@ -489,13 +489,14 @@
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
 }
 
 .k-brand-quote__box p {
-  position: absolute;
-  left: 36.5px;
-  top: 17.81px;
-  width: 441.568px;
+  text-align: center;
   font-weight: 600;
   font-size: 13.354px;
   line-height: 1.4;
@@ -616,6 +617,7 @@
 }
 
 .k-btn--primary {
+  align-self: center;
   width: 257px;
   border: 0;
   background: linear-gradient(to right, var(--lime), var(--bright));
