@@ -354,7 +354,9 @@ a {
   justify-content: center;
   gap: calc(29 * var(--u));
   align-items: flex-start;
-  padding: calc(60 * var(--u)) 0 calc(50 * var(--u));
+  /* Shorter than the photo, so the glass card below overlaps its bottom edge */
+  height: calc(766 * var(--u));
+  padding: calc(60 * var(--u)) 0 0;
 }
 
 .about__collage {
@@ -441,7 +443,12 @@ a {
 
 /* Details: Based In / Open To card, Skills, Education and Experience */
 .details {
+  /* Drawn at 80% like About Me, and centred */
+  --u: calc(min(100vw, 1440px) / 1440 * 0.8);
+  position: relative;
+  z-index: 1;
   display: flex;
+  margin: 0 auto;
   gap: calc(51 * var(--u));
   align-items: flex-start;
   width: calc(1401 * var(--u));
@@ -996,6 +1003,7 @@ a {
   .about__aside { padding-left: 18px; border-left-width: 6px; }
 
   .details {
+    --u: calc(100vw / 760);
     flex-direction: column;
     gap: 40px;
     width: 100%;
