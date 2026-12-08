@@ -483,8 +483,17 @@ a {
   height: calc(227 * var(--u));
   margin: 0;
   padding: calc(33 * var(--u)) calc(35 * var(--u)) calc(30 * var(--u)) calc(79 * var(--u));
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+  /* frosted glass: lighter tint, stronger blur, bright rim and a deeper shadow */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+  /* nudged a little to the left */
+  transform: translateX(calc(-18 * var(--u)));
   color: #482d18;
 }
 
@@ -546,43 +555,43 @@ a {
 .skills li {
   display: flex;
   align-items: center;
-  gap: calc(21.95 * var(--u));
-  height: calc(84.41 * var(--u));
+  gap: calc(12 * var(--u));
+  height: calc(72 * var(--u));
   font-weight: 500;
-  font-size: calc(26 * var(--u));
+  font-size: calc(22 * var(--u));
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
 .skills li span {
-  width: calc(177.26 * var(--u));
+  width: calc(150 * var(--u));
 }
 
 .skills img {
-  width: calc(84.41 * var(--u));
-  height: calc(84.41 * var(--u));
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
   object-fit: cover;
 }
 
 /* Right-hand column: the icons sit centred in a 99.6px-wide slot */
 .skills li:nth-child(even) {
-  gap: calc(20.26 * var(--u));
+  gap: calc(6 * var(--u));
 }
 
 .skills li:nth-child(even) img {
-  margin: 0 calc(7.6 * var(--u));
+  margin: 0 calc(6.5 * var(--u));
 }
 
 /* The Figma icon has padding baked in, so it fills the whole slot */
 .skills img.skills__figma {
-  width: calc(99.6 * var(--u));
-  height: calc(99.6 * var(--u));
-  margin: calc(-7.6 * var(--u)) 0;
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
+  margin: calc(-6.5 * var(--u)) 0;
 }
 
 .skills img.skills__powerpoint {
-  width: calc(84.32 * var(--u));
-  height: calc(78.59 * var(--u));
+  width: calc(71.92 * var(--u));
+  height: calc(67.03 * var(--u));
 }
 
 .details__side {
@@ -1014,7 +1023,7 @@ a {
   .details__main,
   .details__side { width: 100%; gap: 32px; }
   .details h2 { font-size: 32px; }
-  .facts { flex-direction: column; align-items: flex-start; height: auto; gap: 20px; padding: 24px; }
+  .facts { flex-direction: column; align-items: flex-start; height: auto; gap: 20px; padding: 24px; transform: none; }
   .facts div,
   .facts div + div { width: auto; gap: 12px; }
   .facts__rule { width: 60px; height: 2px; }
