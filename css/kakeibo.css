@@ -78,7 +78,7 @@
 
 .k-caption {
   font-style: italic;
-  font-size: 9px;
+  font-size: 8px;
   line-height: normal;
   color: var(--caption);
 }
@@ -207,7 +207,7 @@
 .k-hero__mockup figcaption {
   width: 386px;
   font-style: italic;
-  font-size: 7px;
+  font-size: 8px;
   line-height: 10px;
   color: var(--bright);
 }
@@ -365,7 +365,8 @@
 }
 
 .k-pull {
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   padding: 20px 24px 20px 26px;
   background: #fff;
@@ -389,7 +390,7 @@
   justify-content: center;
   gap: 37px;
   min-height: 767px;
-  padding: 42px var(--pad) 56px;
+  padding: 42px var(--pad) 40px;
 }
 
 .k-style > .section-title {
@@ -449,17 +450,19 @@
 }
 
 .k-brand-quote__open {
-  width: 64.87px;
-  height: 120.102px;
-  margin-top: 46.68px;
-  font-size: 167.656px;
+  width: 46px;
+  height: 86px;
+  margin-top: 48px;
+  margin-left: -8px;
+  font-size: 118px;
 }
 
 .k-brand-quote__close {
-  width: 65.275px;
-  height: 170.755px;
-  margin-left: 452.77px;
-  font-size: 180.488px;
+  width: 46px;
+  height: 120px;
+  margin-left: 470px;
+  margin-top: 30px;
+  font-size: 118px;
   transform: rotate(180deg);
 }
 
@@ -644,7 +647,31 @@
 .k-screens {
   gap: 36px;
   padding-top: 10px;
-  padding-bottom: 48px;
+  padding-bottom: 32px;
+}
+
+/* Image captions are 8px at every screen size, even inside figures that grow */
+.grow .k-caption {
+  font-size: calc(8px / var(--z, 1));
+}
+
+/* The final reward screen grows a little less than the other figures */
+.k-final {
+  zoom: calc(var(--z, 1) * 0.88);
+}
+
+.k-final .k-caption {
+  font-size: calc(8px / (var(--z, 1) * 0.88));
+}
+
+/* Headings and quotes that start at the left edge of the 400px paragraphs */
+.k-indent-head {
+  padding-left: calc((100% - 400px) / 2);
+}
+
+.k-quote-wrap--left {
+  justify-content: flex-start;
+  padding-left: calc((100% - 400px) / 2);
 }
 
 /* Screen write-ups span the full column so their 400px body text centers */
@@ -654,7 +681,7 @@
 
 /* Screenshot rows sit in the middle of the (possibly wider) column */
 .k-screens > .k-row,
-.k-shots {
+.k-screens .k-col.k-shots {
   align-self: center;
 }
 
@@ -734,10 +761,10 @@
   .k-hero__mockup { padding-top: 40px; }
   .k-persona { padding-top: 48px; padding-bottom: 48px; }
   .k-proposal { padding-top: 56px; padding-bottom: 64px; }
-  .k-style { gap: 52px; padding-top: 64px; padding-bottom: 72px; }
+  .k-style { gap: 52px; padding-top: 64px; padding-bottom: 44px; }
   .k-wireframes { gap: 36px; padding-bottom: 64px; }
   .k-wire-pair { gap: 24px; }
-  .k-screens { gap: 56px; padding-bottom: 64px; }
+  .k-screens { gap: 56px; padding-bottom: 40px; }
   .k-screens > .k-row { gap: 40px !important; }
   .k-fifth { gap: 40px; padding-bottom: 64px; }
   .k-fifth__body { gap: 52px; }
