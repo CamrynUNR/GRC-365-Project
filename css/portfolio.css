@@ -753,21 +753,26 @@ a {
   width: 100%;
 }
 
-/* Project-name lettering, centred; the top offset matches the glyphs' place in the text box */
+/* Project-name lettering, centred; the top offset matches the glyphs' place in the text box.
+   Drawn at 85px instead of the frame's 117.314px, so every size is scaled by --name. */
+.proj__name {
+  --name: calc(85 / 117.314);
+}
+
 .proj__name img {
   margin: 0 auto;
 }
 
 .proj--cq .proj__name img {
-  width: calc(687.92 * var(--u));
-  height: calc(107.34 * var(--u));
-  margin-top: calc(-1.18 * var(--u));
+  width: calc(687.92 * var(--name) * var(--u));
+  height: calc(107.34 * var(--name) * var(--u));
+  margin-top: calc(-1.18 * var(--name) * var(--u));
 }
 
 .proj--cu .proj__name img {
-  width: calc(503.35 * var(--u));
-  height: calc(119.31 * var(--u));
-  margin-top: calc(-6.92 * var(--u));
+  width: calc(503.35 * var(--name) * var(--u));
+  height: calc(119.31 * var(--name) * var(--u));
+  margin-top: calc(-6.92 * var(--name) * var(--u));
 }
 
 .proj__card {
@@ -837,9 +842,15 @@ a {
   height: 100%;
 }
 
+.proj .pf-btn {
+  width: calc(240 * var(--u));
+  height: calc(53 * var(--u));
+  font-size: calc(21 * var(--u));
+}
+
 .proj--cq .pf-btn {
-  left: calc(556.44 * var(--u));
-  top: calc(695.34 * var(--u));
+  left: calc(596.94 * var(--u));
+  top: calc(704.34 * var(--u));
 }
 
 .proj--cu .macbook {
@@ -848,8 +859,8 @@ a {
 }
 
 .proj--cu .pf-btn {
-  left: calc(936.55 * var(--u));
-  top: calc(509.2 * var(--u));
+  left: calc(976.95 * var(--u));
+  top: calc(518.2 * var(--u));
 }
 
 /* ======================================================================
@@ -1070,6 +1081,13 @@ a {
     height: auto;
     padding: 16px 28px;
     font-size: 18px;
+  }
+
+  .proj .pf-btn {
+    width: auto;
+    height: auto;
+    padding: 13px 22px;
+    font-size: 15px;
   }
 
   .mp-list li + li::before { width: 90vw; }
