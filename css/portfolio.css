@@ -759,6 +759,10 @@ a {
   --name: calc(85 / 117.314);
 }
 
+/* Lowered so the smaller names still overlap the top of the card as they did at full size */
+.proj--cq .proj__name { top: calc(29.2 * var(--u)); }
+.proj--cu .proj__name { top: calc(31 * var(--u)); }
+
 .proj__name img {
   margin: 0 auto;
 }
@@ -892,23 +896,25 @@ a {
   background: var(--sand);
 }
 
-/* Each name sits in a 1438×88 text box; offsets place the glyphs inside it */
+/* Each name sits in a 1438×88 text box; offsets place the glyphs inside it.
+   Drawn at 85px instead of the frame's 117.314px, so every size is scaled by --name. */
 .mp-list h2 {
+  --name: calc(85 / 117.314);
   display: flex;
   justify-content: center;
   width: calc(1438 * var(--u));
-  height: calc(88 * var(--u));
+  height: calc(88 * var(--name) * var(--u));
 }
 
 .mp-name {
-  height: calc(90.21 * var(--u));
-  margin-top: calc(-6.92 * var(--u));
+  height: calc(90.21 * var(--name) * var(--u));
+  margin-top: calc(-6.92 * var(--name) * var(--u));
 }
 
-.mp-name--rebranding { width: calc(573.81 * var(--u)); height: calc(118.37 * var(--u)); margin-top: calc(-7.04 * var(--u)); }
-.mp-name--poster { width: calc(1019.88 * var(--u)); }
-.mp-name--illustrations { width: calc(597.14 * var(--u)); }
-.mp-name--mural { width: calc(616.02 * var(--u)); }
+.mp-name--rebranding { width: calc(573.81 * var(--name) * var(--u)); height: calc(118.37 * var(--name) * var(--u)); margin-top: calc(-7.04 * var(--name) * var(--u)); }
+.mp-name--poster { width: calc(1019.88 * var(--name) * var(--u)); }
+.mp-name--illustrations { width: calc(597.14 * var(--name) * var(--u)); }
+.mp-name--mural { width: calc(616.02 * var(--name) * var(--u)); }
 
 /* ======================================================================
    RESUME (placeholder)
