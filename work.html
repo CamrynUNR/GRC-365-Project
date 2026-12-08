@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Camryn Piccininni</title>
+  <meta name="description" content="Case studies by Camryn Piccininni.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="work-page">
+<header class="pf-nav">
+  <a class="pf-nav__logo" href="index.html">CAMRYN PICCININNI</a>
+  <nav class="pf-nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="projects.html">My Projects</a>
+  </nav>
+</header>
+
+<main>
+  <section class="work-head">
+    <p class="work-head__labels"><span>(Work)</span><span>02 projects</span></p>
+    <h1>CASE STUDIES</h1>
+    <div class="work-filters" role="group" aria-label="Filter projects">
+      <button class="pf-tag" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="pf-tag" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+      <button class="pf-tag" type="button" data-filter="web" aria-pressed="false">Web</button>
+      <button class="pf-tag" type="button" data-filter="illustration" aria-pressed="false">Illustration</button>
+    </div>
+  </section>
+
+  <section class="work-list" aria-label="Case studies">
+    <article class="work-item" data-tags="mobile illustration">
+      <a class="work-cover work-cover--cq" href="analog.html" aria-label="Cursive Quest case study">
+        <img src="assets/analog/hero-home.png" alt="" style="left:calc(137 * var(--c)); top:calc(180 * var(--c)); width:calc(372 * var(--c)); height:calc(512 * var(--c)); object-fit:cover">
+        <img src="assets/analog/hero-question.png" alt="" style="left:calc(835 * var(--c)); top:calc(180 * var(--c)); width:calc(372 * var(--c)); height:calc(512 * var(--c)); object-fit:cover">
+        <img src="assets/analog/screen-world-map.png" alt="" style="left:calc(437 * var(--c)); top:calc(66 * var(--c)); width:calc(470 * var(--c)); height:calc(648 * var(--c)); object-fit:cover">
+      </a>
+      <div class="work-meta">
+        <div class="work-meta__title"><span class="work-meta__num">01</span><h2>Cursive Quest</h2></div>
+        <div class="work-meta__details">
+          <p>A mobile app designed to help children regain physical handwriting skills and relearn the lost art of cursive — with custom characters illustrated in Procreate.</p>
+          <p class="work-meta__tags"><span class="pf-tag">Mobile App</span><span class="pf-tag">UX/UI</span><span class="pf-tag">Illustration</span></p>
+          <a class="pf-link" href="analog.html">View case study ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work-item" data-tags="web">
+      <a class="work-cover work-cover--cu" href="kakeibo.html" aria-label="Cushionly case study">
+        <img class="work-cover__glow" src="assets/portfolio/work-glow.svg" alt="">
+        <img class="work-cover__shot" src="assets/kakeibo/dashboard-default.png" alt="" style="left:calc(96 * var(--c)); top:calc(80 * var(--c)); width:calc(880 * var(--c)); height:calc(627 * var(--c))">
+        <img class="work-cover__shot" src="assets/kakeibo/reward-final.png" alt="" style="left:calc(740 * var(--c)); top:calc(330 * var(--c)); width:calc(520 * var(--c)); height:calc(370 * var(--c))">
+      </a>
+      <div class="work-meta">
+        <div class="work-meta__title"><span class="work-meta__num">02</span><h2>Cushionly</h2></div>
+        <div class="work-meta__details">
+          <p>A desktop banking web app that rewards the payments you already make, so saving feels like it gives something back.</p>
+          <p class="work-meta__tags"><span class="pf-tag">Web App</span><span class="pf-tag">UX/UI</span><span class="pf-tag">Fintech</span></p>
+          <a class="pf-link" href="kakeibo.html">View case study ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="work-talk">
+  <p class="work-talk__label">(Have a project in mind?)</p>
+  <a class="work-talk__display" href="mailto:camrynpiccininni@gmail.com">LET'S TALK <span aria-hidden="true">↗</span></a>
+  <div class="pf-footer__rule"></div>
+    <div class="pf-footer__row">
+      <a class="pf-footer__email" href="mailto:camrynpiccininni@gmail.com">camrynpiccininni@gmail.com</a>
+      <p class="pf-footer__socials"><span>Behance ↗</span><span>LinkedIn ↗</span><span>Instagram ↗</span></p>
+      <p class="pf-footer__copy">© 2026 Camryn Piccininni</p>
+    </div>
+</footer>
+
+<script>
+  // Filter the case studies by tag
+  const buttons = document.querySelectorAll('.work-filters button');
+  const items = document.querySelectorAll('.work-item');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    items.forEach(item => { item.hidden = f !== 'all' && !item.dataset.tags.split(' ').includes(f); });
+  }));
+</script>
+</body>
+</html>

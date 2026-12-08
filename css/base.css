@@ -47,6 +47,15 @@ a {
   color: inherit;
 }
 
+/* The name in each case study's corner links back to the home page */
+.page a[href="index.html"] {
+  text-decoration: none;
+}
+
+.page a[href="index.html"]:hover {
+  text-decoration: underline;
+}
+
 .page {
   position: relative;
   width: 100%;

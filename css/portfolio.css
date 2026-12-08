@@ -1,0 +1,968 @@
+/* Portfolio pages: Home, My Projects, Work and Resume.
+   Built from the 1440px-wide Figma frames. Every measurement is written in
+   design pixels times --u, so the layout scales with the window exactly like
+   the frame (and stops growing past 1440px). Below 760px the layouts stack. */
+
+:root {
+  --u: calc(min(100vw, 1440px) / 1440);
+  --cream: #f1eee6;
+  --sand: #cdc7b9;
+  --butter: #f4edc1;
+  --maroon: #671612;
+  --brown: #4a2924;
+  --ink: #111;
+  --orange: #ff4d1a;
+  --card-text: #482d18;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--cream);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pf-btn:focus-visible,
+.pf-toc a:focus-visible,
+.pf-tag:focus-visible,
+.pf-link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Footer (shared) ---------- */
+.pf-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(40 * var(--u));
+  padding: calc(112 * var(--u)) calc(48 * var(--u)) calc(40 * var(--u));
+  background: var(--brown);
+  color: #fff;
+}
+
+.pf-footer--slim {
+  padding-top: calc(34 * var(--u));
+}
+
+.pf-footer__display {
+  font-weight: 700;
+  font-size: calc(96 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #f3ecc0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pf-footer__rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.pf-footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  font-weight: 500;
+  font-size: max(12px, calc(16 * var(--u)));
+  white-space: nowrap;
+}
+
+.pf-footer__email {
+  font-size: max(13px, calc(18 * var(--u)));
+}
+
+.pf-footer__email:hover {
+  text-decoration: underline;
+}
+
+.pf-footer__socials {
+  display: flex;
+  gap: calc(32 * var(--u));
+}
+
+.pf-footer__copy {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Shared pieces ---------- */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(321 * var(--u));
+  height: calc(71 * var(--u));
+  border-radius: 999px;
+  background: #681713;
+  font-size: calc(28.28 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #fff;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.pf-btn:hover {
+  background: #8a1f19;
+  transform: translateY(-2px);
+}
+
+.pf-chars {
+  overflow: hidden;
+}
+
+.pf-chars__track {
+  display: flex;
+  gap: calc(23.27 * var(--u));
+  width: max-content;
+  animation: pf-slide 30s linear infinite;
+}
+
+.pf-chars__track img {
+  width: calc(208.3 * var(--u));
+  height: calc(221.6 * var(--u));
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 8 characters × (208.3 + 23.27) */
+@keyframes pf-slide {
+  to { transform: translateX(calc(-1852.56 * var(--u))); }
+}
+
+.macbook {
+  position: relative;
+  width: calc(778.78 * var(--u));
+  height: calc(513.35 * var(--u));
+}
+
+.macbook__lid {
+  position: absolute;
+  left: calc(57.69 * var(--u));
+  top: 0;
+  width: calc(663.4 * var(--u));
+  height: calc(486.02 * var(--u));
+  overflow: hidden;
+  background: #0b0b0e;
+  border: calc(2.163 * var(--u)) solid #9a9da3;
+  border-radius: calc(25.96 * var(--u)) calc(25.96 * var(--u)) calc(5.77 * var(--u)) calc(5.77 * var(--u));
+}
+
+.macbook__screen {
+  position: absolute;
+  left: calc(12.26 * var(--u));
+  top: calc(18.03 * var(--u));
+  width: calc(634.56 * var(--u));
+  height: calc(451.4 * var(--u));
+  overflow: hidden;
+  border-radius: calc(5.77 * var(--u));
+}
+
+.macbook__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.macbook__glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(144.57deg, rgba(255, 255, 255, 0.1) 8.333%, rgba(255, 255, 255, 0) 45.833%);
+}
+
+.macbook__notch {
+  position: absolute;
+  left: calc(290.6 * var(--u));
+  top: calc(-2.16 * var(--u));
+  width: calc(77.88 * var(--u));
+  height: calc(14.42 * var(--u));
+  background: #0b0b0e;
+  border-radius: 0 0 calc(7.21 * var(--u)) calc(7.21 * var(--u));
+}
+
+.macbook__camera {
+  position: absolute;
+  left: calc(326.65 * var(--u));
+  top: calc(2.16 * var(--u));
+  width: calc(5.769 * var(--u));
+  height: calc(5.769 * var(--u));
+}
+
+.macbook__hinge {
+  position: absolute;
+  left: calc(0.21 * var(--u));
+  top: calc(486.02 * var(--u));
+  width: calc(778.36 * var(--u));
+  height: calc(7.14 * var(--u));
+  background: linear-gradient(to bottom, #3a3c41, #6e7177);
+  border-radius: 0 0 calc(3.57 * var(--u)) calc(3.57 * var(--u));
+}
+
+.macbook__base {
+  position: absolute;
+  left: 0;
+  top: calc(493.16 * var(--u));
+  width: calc(778.78 * var(--u));
+  height: calc(20.19 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(to bottom, #e4e6ea, #c3c6cc 45%, #8e9198);
+  border-radius: calc(4.33 * var(--u)) calc(4.33 * var(--u)) calc(20.19 * var(--u)) calc(20.19 * var(--u));
+}
+
+.macbook__base span {
+  position: absolute;
+  left: calc(334.59 * var(--u));
+  top: 0;
+  width: calc(109.6 * var(--u));
+  height: calc(7.21 * var(--u));
+  background: linear-gradient(to bottom, #9a9da3, #b9bcc2);
+  border-radius: 0 0 calc(7.21 * var(--u)) calc(7.21 * var(--u));
+}
+
+/* ======================================================================
+   HOME
+   ====================================================================== */
+.home-hero {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(75 * var(--u));
+}
+
+.home-hero img {
+  width: calc(1144 * var(--u));
+  height: calc(591 * var(--u));
+  object-fit: cover;
+}
+
+.ticker {
+  overflow: hidden;
+  padding: calc(24 * var(--u)) 0;
+  background: var(--maroon);
+}
+
+.ticker__track {
+  display: flex;
+  align-items: center;
+  gap: calc(36 * var(--u));
+  width: max-content;
+  padding-left: calc(48 * var(--u));
+  animation: ticker 24s linear infinite;
+}
+
+.ticker__track span {
+  font-weight: 700;
+  font-size: calc(44 * var(--u));
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.ticker__track .ticker__star {
+  font-size: calc(36 * var(--u));
+  color: #e7c6bd;
+}
+
+/* The words are listed twice; slide by exactly one copy for a seamless loop */
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+.about {
+  display: flex;
+  justify-content: center;
+  gap: calc(72 * var(--u));
+  padding: calc(96 * var(--u)) calc(87 * var(--u)) calc(128 * var(--u)) calc(78 * var(--u));
+  background: var(--butter);
+}
+
+.about__portrait {
+  flex-shrink: 0;
+  width: calc(451 * var(--u));
+  height: calc(568 * var(--u));
+  border-radius: calc(24 * var(--u));
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(36 * var(--u));
+  width: calc(752 * var(--u));
+}
+
+.about__hi {
+  font-weight: 700;
+  font-size: calc(64 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.about__hi span {
+  color: var(--maroon);
+}
+
+.about__intro {
+  font-weight: 500;
+  font-size: calc(26 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.about__skills-title {
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--maroon);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: calc(390 * var(--u)) auto;
+  row-gap: calc(36 * var(--u));
+  list-style: none;
+}
+
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: calc(44 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: 1.3;
+}
+
+.skills img {
+  width: calc(92 * var(--u));
+  height: calc(92 * var(--u));
+  object-fit: cover;
+}
+
+/* The Figma icon has extra padding baked in, so it is drawn larger */
+.skills img.skills__figma {
+  width: calc(108 * var(--u));
+  height: calc(108 * var(--u));
+  margin: calc(-8 * var(--u));
+}
+
+.pf-toc {
+  width: calc(1108 * var(--u));
+  margin: calc(75 * var(--u)) auto;
+  padding: 0 calc(36.95 * var(--u));
+}
+
+.pf-toc h2 {
+  font-weight: 700;
+  font-size: calc(64 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.pf-toc ol {
+  margin: calc(43 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 0.77px solid rgba(17, 17, 17, 0.2);
+}
+
+.pf-toc li {
+  border-top: 0.77px solid rgba(17, 17, 17, 0.2);
+}
+
+.pf-toc a {
+  display: flex;
+  align-items: center;
+  gap: calc(18.47 * var(--u));
+  padding: calc(23.09 * var(--u)) calc(12.32 * var(--u));
+  transition: background 0.15s ease, padding 0.2s ease;
+}
+
+.pf-toc a:hover {
+  background: rgba(205, 199, 185, 0.4);
+  padding-left: calc(24 * var(--u));
+}
+
+.pf-toc__num {
+  width: calc(49.27 * var(--u));
+  font-weight: 600;
+  font-size: max(10px, calc(13.86 * var(--u)));
+  color: var(--orange);
+}
+
+.pf-toc__title {
+  flex: 1;
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pf-toc__arrow {
+  font-size: calc(28 * var(--u));
+  color: var(--maroon);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pf-toc a:hover .pf-toc__arrow {
+  opacity: 1;
+}
+
+/* ======================================================================
+   MY PROJECTS
+   ====================================================================== */
+.projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(75 * var(--u));
+  padding: calc(75 * var(--u)) 0;
+}
+
+.projects__title {
+  width: calc(1183.06 * var(--u));
+  height: calc(467.66 * var(--u));
+  object-fit: cover;
+}
+
+.projects__rule {
+  width: calc(1344 * var(--u));
+  height: 3px;
+  background: var(--sand);
+}
+
+/* Each project is a 1440px-wide artboard with layered pieces */
+.proj {
+  position: relative;
+  width: calc(1438 * var(--u));
+}
+
+.proj--cq {
+  height: calc(899.14 * var(--u));
+}
+
+.proj--cu {
+  height: calc(652.55 * var(--u));
+}
+
+.proj > * {
+  position: absolute;
+}
+
+.proj__name {
+  z-index: 1; /* sits on top of the card, as in the design */
+  left: 0;
+  top: 0;
+  width: 100%;
+  font-weight: 700;
+  font-size: calc(117.31 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--maroon);
+  text-align: center;
+}
+
+.proj__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+  filter: drop-shadow(calc(4 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.35));
+  color: var(--card-text);
+}
+
+.proj--cq .proj__card {
+  left: calc(233 * var(--u));
+  top: calc(68 * var(--u));
+  width: calc(774 * var(--u));
+  height: calc(364 * var(--u));
+  gap: calc(62.59 * var(--u));
+  padding: 0 calc(30.38 * var(--u)) 0 calc(109.38 * var(--u));
+}
+
+.proj--cu .proj__card {
+  left: calc(710.5 * var(--u));
+  top: calc(107.95 * var(--u));
+  width: calc(681.49 * var(--u));
+  height: calc(320.49 * var(--u));
+  gap: calc(55.11 * var(--u));
+  padding: 0 calc(96.85 * var(--u)) 0 calc(96.3 * var(--u));
+}
+
+.proj__desc {
+  font-size: calc(21.875 * var(--u));
+  line-height: 1.72;
+}
+
+.proj__kicker {
+  font-size: calc(14.58 * var(--u));
+  line-height: 2.58;
+}
+
+.proj--cu .proj__desc {
+  font-size: calc(19.26 * var(--u));
+}
+
+.proj--cu .proj__kicker {
+  font-size: calc(12.84 * var(--u));
+}
+
+.proj--cq .pf-chars {
+  left: calc(24.59 * var(--u));
+  top: calc(453 * var(--u));
+  width: calc(1220 * var(--u));
+  height: calc(221 * var(--u));
+}
+
+.proj__phone {
+  left: calc(790.59 * var(--u));
+  top: calc(7 * var(--u));
+  width: calc(648.29 * var(--u));
+  height: calc(892.14 * var(--u));
+  overflow: hidden;
+}
+
+.proj__phone img {
+  position: relative;
+  top: 4.94%;
+  width: 100%;
+  height: 100%;
+}
+
+.proj--cq .pf-btn {
+  left: calc(556.44 * var(--u));
+  top: calc(695.34 * var(--u));
+}
+
+.proj--cu .macbook {
+  left: calc(48.99 * var(--u));
+  top: calc(139.2 * var(--u));
+}
+
+.proj--cu .pf-btn {
+  left: calc(936.55 * var(--u));
+  top: calc(509.2 * var(--u));
+}
+
+/* ======================================================================
+   WORK
+   ====================================================================== */
+.work-page {
+  background: #f3f1ec;
+}
+
+.work-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+  padding: calc(56 * var(--u)) calc(48 * var(--u)) calc(24 * var(--u));
+}
+
+.work-head__labels {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: max(13px, calc(20 * var(--u)));
+}
+
+.work-head__labels span:last-child {
+  color: #6e6b66;
+}
+
+.work-head h1 {
+  font-weight: 700;
+  font-size: calc(199 * var(--u));
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.work-filters {
+  display: flex;
+  gap: 8px;
+  padding-top: calc(16 * var(--u));
+}
+
+.pf-tag {
+  display: inline-flex;
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+button.pf-tag {
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+button.pf-tag:hover {
+  background: rgba(17, 17, 17, 0.08);
+}
+
+button.pf-tag[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.work-list {
+  --c: var(--u); /* cover artwork unit: the cover is 1344 design px wide */
+  display: flex;
+  flex-direction: column;
+  gap: calc(56 * var(--u));
+  padding: calc(48 * var(--u)) calc(48 * var(--u)) calc(128 * var(--u));
+}
+
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+}
+
+.work-item[hidden] {
+  display: none;
+}
+
+.work-cover {
+  position: relative;
+  display: block;
+  height: calc(780 * var(--c));
+  overflow: hidden;
+  border-radius: calc(24 * var(--c));
+}
+
+.work-cover > * {
+  position: absolute;
+  transition: transform 0.4s ease;
+}
+
+.work-cover:hover > img {
+  transform: translateY(calc(-8 * var(--c)));
+}
+
+.work-cover--cq {
+  background: linear-gradient(to right, #d8ccff, #ffd7b5);
+}
+
+.work-cover--cu {
+  background: #0f1533;
+}
+
+.work-cover__glow {
+  left: calc(240 * var(--c));
+  top: calc(20 * var(--c));
+  width: calc(1260 * var(--c));
+  height: calc(960 * var(--c));
+}
+
+.work-cover__shot {
+  border-radius: calc(14 * var(--c));
+  box-shadow: 0 calc(30 * var(--c)) calc(60 * var(--c)) rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+}
+
+.work-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.work-meta__title {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(20 * var(--u));
+  white-space: nowrap;
+}
+
+.work-meta__num {
+  font-weight: 600;
+  font-size: max(13px, calc(20 * var(--u)));
+  color: var(--orange);
+}
+
+.work-meta h2 {
+  font-weight: 700;
+  font-size: calc(64 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.work-meta__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(20 * var(--u));
+  width: calc(460 * var(--u));
+}
+
+.work-meta__details p {
+  font-size: max(14px, calc(18 * var(--u)));
+  line-height: 1.5;
+}
+
+.work-meta__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-link {
+  font-weight: 600;
+  font-size: max(14px, calc(17 * var(--u)));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pf-link:hover {
+  color: var(--orange);
+}
+
+.work-talk {
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+  padding: calc(112 * var(--u)) calc(48 * var(--u)) calc(40 * var(--u));
+  background: var(--ink);
+  color: #fff;
+}
+
+.work-talk__label {
+  font-weight: 500;
+  font-size: max(13px, calc(20 * var(--u)));
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.work-talk__display {
+  font-weight: 700;
+  font-size: calc(218 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.work-talk__display span {
+  color: var(--orange);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.work-talk__display:hover span {
+  transform: translate(calc(10 * var(--u)), calc(-10 * var(--u)));
+}
+
+.work-talk .pf-footer__rule {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ======================================================================
+   RESUME (placeholder)
+   ====================================================================== */
+.resume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+  min-height: 60vh;
+  padding: calc(140 * var(--u)) calc(48 * var(--u));
+  text-align: center;
+}
+
+.resume h1 {
+  font-weight: 700;
+  font-size: calc(117 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--maroon);
+}
+
+.resume p {
+  max-width: 560px;
+  font-weight: 500;
+  font-size: max(16px, calc(26 * var(--u)));
+  line-height: 1.4;
+}
+
+.resume .pf-btn {
+  width: auto;
+  height: auto;
+  padding: calc(22 * var(--u)) calc(36 * var(--u));
+  font-size: max(16px, calc(24 * var(--u)));
+}
+
+/* ======================================================================
+   Small screens: stack the side-by-side layouts
+   ====================================================================== */
+@media (max-width: 760px) {
+  :root {
+    --u: calc(100vw / 760);
+  }
+
+  .home-hero img,
+  .projects__title {
+    width: 92vw;
+    height: auto;
+  }
+
+  .about {
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 64px;
+  }
+
+  .about__portrait {
+    width: 70vw;
+    height: auto;
+    aspect-ratio: 451 / 568;
+  }
+
+  .about__content {
+    width: 100%;
+  }
+
+  .about__hi { font-size: 40px; }
+  .about__intro { font-size: 18px; }
+  .about__skills-title { font-size: 24px; }
+  .skills { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .skills li { gap: 12px; font-size: 15px; }
+  .skills img { width: 48px; height: 48px; }
+  .skills img.skills__figma { width: 56px; height: 56px; margin: -4px; }
+
+  .pf-toc { width: 100%; padding: 0 24px; }
+  .pf-toc h2 { font-size: 40px; }
+  .pf-toc__title { font-size: 26px; }
+  .pf-toc__num { width: 28px; }
+
+  .pf-footer__display { font-size: 40px; white-space: normal; }
+  .pf-footer__row { flex-direction: column; gap: 12px; }
+
+  /* Projects: the layered artboards become a simple column */
+  .proj,
+  .proj--cq,
+  .proj--cu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    height: auto;
+    padding: 0 20px;
+  }
+
+  .proj > * {
+    position: static;
+  }
+
+  .proj__name { font-size: 52px; }
+
+  .proj--cq .proj__card,
+  .proj--cu .proj__card {
+    width: 100%;
+    height: auto;
+    gap: 20px;
+    padding: 28px;
+  }
+
+  .proj__desc,
+  .proj--cu .proj__desc { font-size: 17px; }
+  .proj__kicker,
+  .proj--cu .proj__kicker { font-size: 12px; line-height: 1.6; }
+
+  .proj__phone {
+    width: 70vw;
+    height: auto;
+  }
+
+  .proj__phone img {
+    top: 0;
+    height: auto;
+  }
+
+  .proj--cq .pf-chars {
+    width: 100vw;
+    height: auto;
+  }
+
+  .proj > .macbook {
+    position: relative;
+    left: 0;
+    top: 0;
+    --u: calc(100vw / 860); /* laptop fills about 90% of the screen width */
+  }
+
+  .pf-btn {
+    width: auto;
+    height: auto;
+    padding: 16px 28px;
+    font-size: 18px;
+  }
+
+  .work-head h1 { font-size: 64px; white-space: normal; }
+  .work-list { --c: calc((100vw - 96 * var(--u)) / 1344); }
+  .work-meta { flex-direction: column; gap: 16px; }
+  .work-meta h2 { font-size: 36px; }
+  .work-meta__details { width: 100%; }
+  .work-talk__display { font-size: 52px; white-space: normal; }
+
+  .resume h1 { font-size: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
