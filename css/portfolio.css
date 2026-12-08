@@ -348,12 +348,13 @@ a {
 }
 
 .about {
+  /* Everything in About Me is drawn at 80% of the frame's size and centred */
+  --u: calc(min(100vw, 1440px) / 1440 * 0.8);
   display: flex;
+  justify-content: center;
   gap: calc(29 * var(--u));
   align-items: flex-start;
-  /* The details row starts 79px before the end of this 880px block */
-  height: calc(801 * var(--u));
-  padding: calc(60 * var(--u)) calc(87 * var(--u)) 0 calc(59 * var(--u));
+  padding: calc(60 * var(--u)) 0 calc(50 * var(--u));
 }
 
 .about__collage {
@@ -374,11 +375,11 @@ a {
 
 .about__content {
   display: flex;
-  flex: 1;
   flex-direction: column;
   justify-content: center;
   gap: calc(57 * var(--u));
-  min-width: 0;
+  flex: 0 0 auto;
+  width: calc(611.175 * var(--u));
   height: calc(741 * var(--u));
   color: #482d19;
 }
@@ -968,6 +969,7 @@ a {
   .home-hero__welcome { font-size: 12px; }
 
   .about {
+    --u: calc(100vw / 760);
     flex-direction: column;
     align-items: center;
     height: auto;
@@ -985,7 +987,7 @@ a {
     aspect-ratio: 602.755 / 743.364;
   }
 
-  .about__content { height: auto; gap: 28px; width: 100%; }
+  .about__content { height: auto; gap: 28px; width: 100%; flex: 1 1 auto; }
   .about__title { width: 180px; height: 55px; }
   .about__title img { width: 178px; height: auto; margin-top: 6px; }
   .about__hi { font-size: 30px; }
