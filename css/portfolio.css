@@ -998,32 +998,66 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(32 * var(--u));
-  min-height: 60vh;
-  padding: calc(140 * var(--u)) calc(48 * var(--u));
+  gap: calc(75 * var(--u));
+  padding: calc(75 * var(--u)) 0;
+}
+
+.resume__title {
+  width: calc(1146 * var(--u));
+  height: calc(447 * var(--u));
+  object-fit: cover;
+}
+
+/* The collage sits 20px left of centre, as in the frame (931px box, 40px right padding) */
+.resume__sheet {
+  display: block;
+  margin-right: calc(40 * var(--u));
+  transition: transform 0.3s ease;
+}
+
+.resume__sheet:hover {
+  transform: scale(1.015) rotate(-0.4deg);
+}
+
+.resume__sheet img {
+  width: calc(891 * var(--u));
+  height: calc(1027 * var(--u));
+  object-fit: cover;
+}
+
+.resume__sheet:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
+}
+
+.resume__rule {
+  width: calc(1344 * var(--u));
+  height: 3px;
+  background: var(--sand);
+}
+
+.resume__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+.resume__cta p {
+  width: calc(770 * var(--u));
+  font-weight: 600;
+  font-size: max(18px, calc(35 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #482d19;
   text-align: center;
 }
 
-.resume h1 {
-  font-weight: 700;
-  font-size: calc(117 * var(--u));
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: var(--maroon);
-}
-
-.resume p {
-  max-width: 560px;
-  font-weight: 500;
-  font-size: max(16px, calc(26 * var(--u)));
-  line-height: 1.4;
-}
-
-.resume .pf-btn {
-  width: auto;
-  height: auto;
-  padding: calc(22 * var(--u)) calc(36 * var(--u));
-  font-size: max(16px, calc(24 * var(--u)));
+.resume__cta .pf-btn {
+  width: calc(206 * var(--u));
+  height: calc(71 * var(--u));
+  padding: 0;
+  font-size: calc(28.28 * var(--u));
 }
 
 /* ======================================================================
@@ -1178,7 +1212,13 @@ a {
   .mp-name,
   .mp-name--rebranding { max-width: 90vw; height: auto; }
 
-  .resume h1 { font-size: 56px; }
+  .resume { gap: 40px; padding: 40px 0 48px; }
+  .resume__title { width: 92vw; height: auto; }
+  .resume__sheet { margin-right: 0; }
+  .resume__sheet img { width: 94vw; height: auto; aspect-ratio: 891 / 1027; }
+  .resume__rule { width: 90vw; }
+  .resume__cta p { width: 88vw; font-size: 22px; }
+  .resume__cta .pf-btn { width: auto; height: auto; padding: 16px 28px; font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
