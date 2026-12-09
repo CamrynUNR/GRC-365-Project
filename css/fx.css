@@ -1,0 +1,148 @@
+/* Site-wide interactive effects: star cursor, page transitions, fade-in on
+   scroll, reading progress bar and the Cursive Quest character hops.
+   Paired with js/fx.js. Everything calms down for "reduce motion". */
+
+/* ---------- Star cursor (mouse and trackpad only) ---------- */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("../assets/cursor/star.svg") 14 14, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  label,
+  select,
+  summary,
+  .pf-chars__track img,
+  .characters__track img,
+  .collage {
+    cursor: url("../assets/cursor/star-hover.svg") 18 18, pointer;
+  }
+
+  input:not([type="button"]):not([type="submit"]),
+  textarea {
+    cursor: text;
+  }
+}
+
+/* ---------- Page transition ---------- */
+/* Every page opens behind a maroon curtain that lifts away... */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #671612;
+  pointer-events: none;
+  transform-origin: top;
+  animation: pt-lift 0.65s cubic-bezier(0.7, 0, 0.3, 1) 0.05s both;
+}
+
+@keyframes pt-lift {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+/* ...and fx.js drops the curtain from below before leaving for another page */
+.pt-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #671612;
+  color: #f4edc1;
+  font-size: 44px;
+  transform-origin: bottom;
+  animation: pt-drop 0.45s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.pt-curtain span {
+  animation: pt-star 0.9s ease-in-out infinite;
+}
+
+@keyframes pt-drop {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes pt-star {
+  to { transform: rotate(144deg) scale(1.15); }
+}
+
+/* ---------- Fade-in on scroll ---------- */
+.reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Reading progress bar (case studies) ---------- */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: 5px;
+  background: #671612;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- Cursive Quest characters ---------- */
+/* Hover over the strip to pause it; each character hops when touched */
+.pf-chars:hover .pf-chars__track,
+.characters:hover .characters__track {
+  animation-play-state: paused;
+}
+
+.pf-chars__track img,
+.characters__track img {
+  transform-origin: 50% 100%;
+}
+
+.char-hop {
+  animation: char-hop 0.7s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes char-hop {
+  0% { transform: translateY(0) rotate(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.08, 0.9); }
+  45% { transform: translateY(-22%) rotate(-7deg) scale(0.96, 1.06); }
+  70% { transform: translateY(0) rotate(4deg) scale(1.06, 0.93); }
+  85% { transform: translateY(-4%) rotate(-2deg) scale(1, 1); }
+  100% { transform: translateY(0) rotate(0) scale(1, 1); }
+}
+
+.char-spin {
+  animation: char-spin 0.8s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes char-spin {
+  0% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-28%) rotate(200deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ---------- Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .pt-curtain {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

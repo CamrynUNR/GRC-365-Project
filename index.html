@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <script src="js/fx.js" defer></script>
 </head>
 <body>
 <header class="pf-nav">
@@ -47,7 +49,11 @@
 
     <section class="about" aria-labelledby="about-title">
       <div class="about__collage">
-        <img src="assets/portfolio/about-collage.png" alt="Photo of Camryn Piccininni in a lace frame with stars, a button and a vinyl record">
+        <div class="collage">
+          <img src="assets/portfolio/about-collage.png" alt="Photo of Camryn Piccininni in a lace frame with stars, a button and a vinyl record">
+          <span class="collage__disc collage__disc--record" aria-hidden="true"></span>
+          <span class="collage__disc collage__disc--button" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="about__content">
         <div class="about__heading">
