@@ -606,3 +606,131 @@
   .palette { margin-top: 64px; }
   .footer { margin-top: 96px; }
 }
+
+/* ---------- Characters peeking beside section headings ---------- */
+.peek {
+  display: inline-block;
+  width: 38px;
+  height: auto;
+  margin-left: 8px;
+  vertical-align: -10px;
+  transform-origin: 50% 100%;
+  animation: peek-bob 3.2s ease-in-out infinite;
+}
+
+h2:nth-of-type(even) .peek,
+.collage .peek {
+  animation-delay: -1.6s;
+}
+
+@keyframes peek-bob {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-3px); }
+}
+
+/* ---------- Real handwriting under The Problem ---------- */
+.handwriting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.handwriting img {
+  width: 250px;
+  height: 170px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  padding: 8px 8px 22px;
+  background: #fff;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25);
+  transform: rotate(-2.5deg);
+}
+
+.handwriting .caption {
+  text-align: center;
+}
+
+/* ---------- Orange map-path dividers ---------- */
+.divider--gap {
+  margin-bottom: 32px;
+}
+
+/* ---------- World map phone that scrolls from Level 1 to Level 10 ---------- */
+.map-phone {
+  width: 270px;
+  height: 564px;
+  padding: 10px;
+  border: 1.5px solid #9a9aa6;
+  border-radius: 42px;
+  background: #1b1b1f;
+  box-shadow: 0 18px 40px rgba(21, 1, 86, 0.28);
+}
+
+.map-phone__notch {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 10px;
+  width: 96px;
+  height: 22px;
+  border-radius: 0 0 14px 14px;
+  background: #1b1b1f;
+  transform: translateX(-50%);
+}
+
+.map-phone__screen {
+  position: relative;
+  width: 250px;
+  height: 543.5px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #0b9a98;
+}
+
+/* 250px wide: the map is 918px tall. It starts with Level 1 just above the
+   icon bar (as in the app) and pans up to Level 10, then back down. */
+.map-phone__map {
+  width: 250px;
+  height: auto;
+  transform: translateY(-437.8px);
+  animation: map-pan 14s ease-in-out infinite;
+}
+
+.map-phone__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 250px;
+  height: auto;
+}
+
+@keyframes map-pan {
+  0%, 12% { transform: translateY(-437.8px); }
+  50%, 62% { transform: translateY(0); }
+  100% { transform: translateY(-437.8px); }
+}
+
+/* ---------- Hero: readable facts and captions ---------- */
+.hero__caption {
+  font-size: 9px !important;
+  line-height: 12px !important;
+  color: #4d4aa6 !important;
+}
+
+.hero__facts dt {
+  font-size: 9px;
+  color: #4d4aa6;
+}
+
+.hero__facts dd {
+  color: var(--dark-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek,
+  .map-phone__map {
+    animation: none;
+  }
+}

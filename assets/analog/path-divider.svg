@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="28" viewBox="0 0 440 28" fill="none">
+  <!-- A short stretch of the winding orange road from the world map -->
+  <path d="M6 14 C 42 2, 78 2, 114 14 S 186 26, 222 14 S 294 2, 330 14 S 402 26, 434 14" stroke="#b9393a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M6 14 C 42 2, 78 2, 114 14 S 186 26, 222 14 S 294 2, 330 14 S 402 26, 434 14" stroke="#fd9427" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M6 14 C 42 2, 78 2, 114 14 S 186 26, 222 14 S 294 2, 330 14 S 402 26, 434 14" stroke="#ffd49a" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 7"/>
+</svg>
