@@ -562,7 +562,13 @@
 }
 
 .conclusion__callout p {
-  line-height: normal;
+  line-height: 1.5;
+}
+
+/* The bar grows with the paragraph */
+.conclusion__callout .bar {
+  align-self: stretch;
+  height: auto !important;
 }
 
 /* ---------- Footer ---------- */
