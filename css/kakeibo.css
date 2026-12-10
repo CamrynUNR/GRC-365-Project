@@ -1041,7 +1041,7 @@
 .k-wireframes {
   gap: 24px;
   padding-top: 6px;
-  padding-bottom: 48px;
+  padding-bottom: 20px;
 }
 
 .k-wire-pair {
@@ -1181,7 +1181,7 @@
   .k-hard { gap: 56px; }
   .k-style { gap: 52px; padding-bottom: 32px; }
   .k-prototype { gap: 36px; padding-bottom: 32px; }
-  .k-wireframes { gap: 36px; padding-bottom: 64px; }
+  .k-wireframes { gap: 36px; padding-bottom: 28px; }
   .k-wire-pair { gap: 24px; }
   .k-screens { gap: 56px; padding-bottom: 16px; }
   .k-screens > .k-row { gap: 40px !important; }
