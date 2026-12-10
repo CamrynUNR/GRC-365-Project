@@ -689,22 +689,6 @@ h2:nth-of-type(even) .peek,
   100% { transform: translateY(-299px); }
 }
 
-/* ---------- Hero: readable facts and captions ---------- */
-.hero__caption {
-  font-size: 9px !important;
-  line-height: 12px !important;
-  color: #4d4aa6 !important;
-}
-
-.hero__facts dt {
-  font-size: 9px;
-  color: #4d4aa6;
-}
-
-.hero__facts dd {
-  color: var(--dark-blue);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .peek,
   .map-phone__map {
