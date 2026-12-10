@@ -68,27 +68,171 @@
   <section class="k-persona">
     <h2 class="section-title" style="width:408px">The Person and the Problem:</h2>
     <div class="k-body" style="width:400px">
-      <p>For this project, I used myself as the persona in mind. With this context, the user is a graphic design student who is living by herself, paying for her own education and has a part time job working for her university student organization. She’s in her young 20s and has a variety of hobbies such as drawing, reading, or watching movies. All of these hobbies require her to spend money on supplies or tickets.</p>
+      <p>For this project, I used myself as the persona in mind. This helped me answer the four questions from day one, and decide who I was designing for and why. the user is a graphic design student who is living by herself, paying for her own education and has a part time job working for her university student organization. She’s in her young 20s and has a variety of hobbies such as drawing, reading, or watching movies. All of these hobbies require her to spend money on supplies or tickets.</p>
       <p>Saving is hard for her because she has additional expenses she needs to pay and she kinda has a mild spending problem. She wants to save more money without spending excessively so she has monthly goals to put in a special savings account to keep her on track. If she misses that date, nothing drastic will happen but she will be really sad.</p>
     </div>
   </section>
 
   <!-- ============ What exists ============ -->
   <section class="k-section k-exists">
-    <h2 class="section-title k-indent">What Already Exists</h2>
-    <div class="k-center">
-      <p class="k-body">In previous banking websites like CoPilot or Monarch, budgeting options are guaranteed. Individual savings goal exists but all of the recent transaction information exists on the dashboard page. I didn’t want to make my dashboard state look too overwhelming with information so I made sure to keep the information included to be pretty light, especially after wireframes were developed.</p>
+    <div class="k-col" style="gap:32px; align-self:stretch; align-items:center">
+      <div class="k-col" style="gap:20px; align-self:stretch">
+        <h2 class="section-title k-indent">What Already Exists</h2>
+        <div class="k-center">
+          <p class="k-body">Before designing anything, I looked at two budgeting websites people already use: Monarch and Rocket Money. Both are good at showing you where your money went, but neither is necessarily good at giving anything back for paying on time, and both put a lot of information on the very first screen. I wanted to keep what works, like individual savings goals, and leave out what felt overwhelming, so my dashboard stays light.</p>
+        </div>
+      </div>
+
+      <div class="k-compare grow">
+        <div class="k-compare__heads">
+          <h3 class="k-screen-head"><span class="k-badge">1</span>Rocket Money</h3>
+          <h3 class="k-screen-head"><span class="k-badge">2</span>Monarch</h3>
+        </div>
+        <div class="k-compare__shots">
+          <figure class="k-fig" style="width:296px; gap:9px">
+            <img class="k-ref" src="assets/kakeibo/rocket-money.png" alt="Rocket Money dashboard" style="width:285px; height:145.554px; border-width:4.071px; border-radius:2.036px">
+            <figcaption class="k-caption" style="color:#737880">Rocket Money · Dashboard</figcaption>
+          </figure>
+          <figure class="k-fig" style="gap:9px">
+            <img class="k-ref" src="assets/kakeibo/monarch.png" alt="Monarch accounts page" style="width:224.253px; height:150.971px; border-width:3.204px; border-radius:1.602px">
+            <figcaption class="k-caption" style="color:#737880">Monarch · Accounts page</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="k-compare__text">
+        <div class="k-col" style="gap:9px; width:233px">
+          <h3 class="k-subhead">What Rocket Money Does</h3>
+          <p class="k-body" style="width:232px">Rocket Money shows you how much you have spent this month compared to last month’s spending, and puts a recent transactions table on the front page. It lists accounts and a “Coming Up” calendar of bills, plus occasionally provides a playful context or modal.</p>
+        </div>
+        <div class="k-col" style="gap:9px; width:232px">
+          <h3 class="k-subhead">What Monarch Does</h3>
+          <p class="k-body">What Monarch does is leads with net worth and month-long performance chart. It lists every account, cash amount, and investments plus a side bar on the left, with different charts on every page. It also has a spending pie chart and individual savings goals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="k-col" style="gap:24px; align-self:stretch; align-items:center">
+      <img class="k-divider" src="assets/kakeibo/divider.svg" width="440" height="2" alt="">
+      <h2 class="section-title" style="width:408px">The Proposal</h2>
+      <p class="k-body" style="width:400px; margin-top:-4px">To bridge this gap, the main thing I did is make sure the Dashboard screen stayed light so the user wasn’t immediately overwhelmed with information when logging in. Cushionly doesn’t necessarily have a net worth or investment option; rather, the main user flow is saving towards one goal, and it keeps the individual savings goal while giving back points when payments land on time. It shows upcoming payments as chances to earn points, not just as bills to spend.</p>
+      <div class="k-quote" style="width:396px">
+        <span class="k-bar"></span>
+        <p style="flex:1">Other banking websites show you where your money went, while Cushionly is designed to reward you for where it is going.</p>
+      </div>
+      <p class="k-body" style="width:400px">Which leads to the overall direction for Cushionly:</p>
     </div>
   </section>
 
   <!-- ============ Proposal ============ -->
   <section class="k-section k-proposal">
-    <div class="k-proposal__inner">
-      <h2 class="section-title">The Proposal</h2>
-      <blockquote class="k-pull">
-        <p>A banking website that provides rewards for good saving to prevent excess spending, providing a cycle of good habits</p>
-      </blockquote>
+    <blockquote class="k-pull">
+      <p>A banking website that provides rewards for good saving to prevent excess spending, providing a cycle of good habits</p>
+    </blockquote>
+  </section>
+
+  <!-- ============ The teardown ============ -->
+  <section class="k-section k-teardown">
+    <div class="k-col" style="gap:15px; align-self:stretch">
+      <h2 class="section-title k-indent">The Teardown</h2>
+      <div class="k-center">
+        <p class="k-body">After researching a series of other banking websites and establishing the person and problem, developing the actual website itself came a lot easier. I had two main findings that backed up my decisions to transform a banking website into a rewards system.</p>
+      </div>
     </div>
+
+    <div class="k-findings">
+      <div class="k-finding">
+        <h3 class="k-subhead">Finding 1:</h3>
+        <p class="k-finding__card">Everyone leads with money already spent.</p>
+      </div>
+      <div class="k-finding">
+        <h3 class="k-subhead">Finding 2:</h3>
+        <p class="k-finding__card">Nobody else gives anything back.</p>
+      </div>
+    </div>
+
+    <p class="k-body" style="width:400px">In other words, not one product opens on progress towards a goal. Cushionly’s dashboard leads with the one number the user even opens the app for. Also, Cushionly gives points for on-time paying.</p>
+    <img class="k-divider" src="assets/kakeibo/divider.svg" width="440" height="2" alt="">
+  </section>
+
+  <!-- ============ The hard parts ============ -->
+  <section class="k-section k-hard">
+    <div class="k-col" style="gap:15px; align-self:stretch">
+      <h2 class="section-title k-indent">The Hard Parts</h2>
+      <div class="k-center">
+        <p class="k-body">When designing, there were a series of questions I had to stop and consider in order to continue in a productive manner:</p>
+      </div>
+    </div>
+
+    <!-- Q1 · progress without failure -->
+    <div class="k-hard__row">
+      <div class="k-hard__demo grow">
+        <div class="k-status">
+          <span class="k-status__icon"><img src="assets/kakeibo/check.svg" width="23.499" height="23.499" alt=""></span>
+          <div>
+            <p class="k-status__title">You’re on Track!</p>
+            <p class="k-status__text">You’ve saved $89.64 this month</p>
+          </div>
+        </div>
+        <div class="k-miss">
+          <p class="k-miss__head">If you miss a month...</p>
+          <div class="k-miss__card">
+            <p class="k-miss__note">You’ll still have time to reach your goal, but you may need to save more in later months to catch up</p>
+            <div>
+              <p class="k-miss__head">Keep going!</p>
+              <p class="k-miss__sub">You’re doing great; don’t give up!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k-qa" style="width:333px">
+        <h3 class="k-question">How do I visually show progress without making a bad month feel like failure when it happens?</h3>
+        <p class="k-body">The Goal page puts a status card next to her $500 monthly goal that says plainly whether she is on track. When she falls behind, an “If you miss a month” card and a specific catch-up plan take the place of a red warning, making it feel important, but not panic-inducing.</p>
+      </div>
+    </div>
+
+    <!-- Q2 · what the dashboard leaves out -->
+    <div class="k-hard__row k-hard__row--dash">
+      <div class="k-qa" style="width:147px">
+        <h3 class="k-question">What does the dashboard leave out?</h3>
+        <p class="k-body" style="width:143px">Every piece of information lives once and it lives on its most important screen. Recent transactions moved to the Accounts page, so the dashboard can answer the one question: is she on track?</p>
+      </div>
+      <div class="k-dash grow" role="img" aria-label="Cushionly dashboard card: You have $89.64 left to save to reach your monthly goal">
+        <div>
+          <p class="k-dash__hello">Hello, Camryn</p>
+          <p class="k-dash__date">October 15, 2026</p>
+        </div>
+        <div>
+          <p class="k-dash__big">You have <span>$89.64</span> left to save to reach your monthly goal</p>
+          <p class="k-dash__sub">Earn points based on your everyday payments, boost your credit score, and access exclusive rewards each month</p>
+        </div>
+        <div class="k-dash__buttons">
+          <span class="k-dash__primary"><img src="assets/kakeibo/star.svg" width="7.012" height="7.012" alt="">Start Earning Points</span>
+          <span class="k-dash__row">
+            <span class="k-dash__btn k-dash__btn--deposit">Deposit</span>
+            <span class="k-dash__btn k-dash__btn--transfer">Transfer</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 · failed transfer -->
+    <div class="k-col" style="gap:16px; align-self:stretch; align-items:center">
+      <div class="k-qa" style="width:400px">
+        <h3 class="k-question">What should a failed transfer say first?</h3>
+        <p class="k-body">When money is involved, the scariest question is whether it’s gone. The save-failed state on the Move page says first that nothing was scheduled and no money moved, then how to try again if a transfer were to fail.</p>
+      </div>
+      <div class="k-error grow" role="img" aria-label="Error banner: Your plan didn’t save. Nothing was scheduled and no money moved. Check your connection and try again.">
+        <span class="k-error__icon">!</span>
+        <div class="k-error__text">
+          <p class="k-error__title">Your plan didn’t save</p>
+          <p>Nothing was scheduled and no money moved. Check your connection and try again.</p>
+        </div>
+        <span class="k-error__btn">Try Again</span>
+      </div>
+    </div>
+
+    <img class="k-divider" src="assets/kakeibo/divider.svg" width="440" height="2" alt="">
   </section>
 
   <!-- ============ Design style ============ -->
@@ -137,11 +281,31 @@
       </div>
     </div>
 
-    <div class="k-components grow">
-      <button class="k-btn k-btn--primary" type="button">☆&nbsp; Start Earning Points</button>
-      <div class="k-components__row">
-        <button class="k-btn k-btn--filled" type="button">Deposit</button>
-        <button class="k-btn k-btn--outline" type="button">Transfer</button>
+    <div class="k-library">
+      <div class="k-col" style="gap:9px">
+        <h3 class="k-subhead">The Library</h3>
+        <p class="k-body">For this assignment, I was given a starter library of assets helping me build components and establish a consistent design. It gave me a foundation, including basic button layouts, card layouts, and consistent typography sizing.</p>
+      </div>
+      <figure class="k-fig" style="gap:7px">
+        <div class="k-components grow">
+          <button class="k-btn k-btn--primary" type="button">☆&nbsp; Start Earning Points</button>
+          <div class="k-components__row">
+            <button class="k-btn k-btn--filled" type="button">Deposit</button>
+            <button class="k-btn k-btn--outline" type="button">Transfer</button>
+          </div>
+        </div>
+        <figcaption class="k-caption" style="color:#737880">Button Components · Library Assets</figcaption>
+      </figure>
+      <p class="k-body">However, a banking app that gives something back needed pieces it had no answer for. Some of these things include:</p>
+      <div class="k-quote" style="width:396px; align-self:center">
+        <span class="k-bar"></span>
+        <ul class="k-needs">
+          <li>A point and reward component</li>
+          <li>A status card that states the user’s progress</li>
+          <li>A catch-up plan for a bad month</li>
+          <li>Transfer States, including the loading, schedules, and failed states</li>
+          <li>A spending breakdown with a visual bar graph</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -151,6 +315,9 @@
     <h2 class="section-title k-indent">Wireframes</h2>
     <div class="k-center">
       <p class="k-body">In my early wireframe iterations, it was very chart and text-heavy, making edits feel like a chore and it looked very hard to approach for the user. Alongside that, none of the information looked like it was in relations to each other; just a bunch of information sections put on the screen with auto layout as an after thought. I made sure to address these issues and spent extra time making everything look coherent in my later iterations.</p>
+    </div>
+    <div class="k-center">
+      <p class="k-body">Before any screen, I mapped the shell. Every page hangs off one navigation bar, and the dashboard only links out; it never repeats what lives on another page. Drawing the map is what ruled out recent transactions on the dashboard. The grayscale wireframes below are the argument for that structure.</p>
     </div>
     <div class="k-wire-pair grow">
       <figure class="k-fig" style="width:400px; height:311.677px; gap:6.794px">
@@ -163,7 +330,7 @@
       </figure>
     </div>
     <div class="k-center">
-      <p class="k-body">It important that information did not repeat. I find it most helpful to understand more dense information when there is a sense of hierarchy and the screen isn’t swimming in information that feels irrelevant. Everything that is listed should only be listed once on it’s most important screen and if the user needs to see it again, she knows exactly where it is located.</p>
+      <p class="k-body">It’s important that information did not repeat. I find it most helpful to understand more dense information when there is a sense of hierarchy and the screen isn’t swimming in information that feels irrelevant. Everything that is listed should only be listed once on its most important screen and if the user needs to see it again, she knows exactly where it is located.</p>
     </div>
   </section>
 
@@ -185,7 +352,7 @@
         <img src="assets/kakeibo/dashboard-default.png" alt="Dashboard, default state" style="width:351.093px; height:250.154px; object-fit:cover; border:1.097px solid #dce6d8">
         <figcaption class="k-caption">Default State</figcaption>
       </figure>
-      <div class="k-screen-text" style="width:189px">
+      <div class="k-screen-text" style="width:189px; gap:15px">
         <h3 class="k-screen-head"><span class="k-badge">1</span>The Dashboard</h3>
         <p class="k-body" style="width:189px">In the final design, the dash-board leads with the most im-portant information. The dollar amount is bright green, so it's the first thing the user will see and it answers the question she opens the app with. Below it is a "Start Earning Points" button and smaller Deposit and Transfer buttons.</p>
       </div>
@@ -193,14 +360,14 @@
 
     <!-- 2 · Accounts -->
     <div class="k-col" style="gap:28px">
-      <div class="k-col" style="gap:20px">
+      <div class="k-col" style="gap:15px">
         <h3 class="k-screen-head k-indent-head"><span class="k-badge">2</span>The Accounts</h3>
         <div class="k-center"><p class="k-body">The accounts page was always supposed to be the dense one, and it is. It shows all of her cards and her total spending habits, represented in a pie chart and a list of transactions. I designed a loading state, a failed-sync state, a single-account state, and a many-accounts state.</p></div>
       </div>
       <div class="k-col k-shots grow" style="gap:4px">
         <div class="k-row" style="gap:32px; height:191px; width:568px">
-          <img src="assets/kakeibo/accounts-default.png" alt="Accounts, default state" style="width:271.33px; height:196px">
-          <img src="assets/kakeibo/accounts-loading.png" alt="Accounts, loading state" style="width:271.33px; height:196px; margin-left:-8.31px">
+          <img class="k-shot" src="assets/kakeibo/accounts-default.png" alt="Accounts, default state" style="width:263.022px; height:187.846px; box-shadow:4px 4px 4px rgba(0,0,0,.35)">
+          <img class="k-shot" src="assets/kakeibo/accounts-loading.png" alt="Accounts, loading state" style="width:263.022px; height:187.846px; box-shadow:4px 4px 4px rgba(0,0,0,.35)">
         </div>
         <div class="k-row" style="height:9px">
           <p class="k-caption" style="width:270px">Default State</p>
@@ -211,7 +378,7 @@
 
     <!-- 3 · Goal -->
     <div class="k-col" style="gap:28px">
-      <div class="k-col" style="gap:20px">
+      <div class="k-col" style="gap:15px">
         <h3 class="k-screen-head k-indent-head"><span class="k-badge">3</span>The Goal</h3>
         <div class="k-center"><p class="k-body">The goal page is the screen my user said she cared about most. I think it's a lot easier to make progress when you can see it, so I made sure to include an activity chart to showcase how much was being saved and spent. At the top, it shows her $500 monthly goal and the October 31 deadline next to a status card that says whether she's on track. Budget Recommendations suggest where she could save, like carpooling to cut transportation costs. An "If you miss a month" card reassures her that she can still catch up. When she experiences a bad month, it gives her a specific catch-up plan.</p></div>
       </div>
@@ -244,16 +411,20 @@
         <p class="k-body" style="width:217px; line-height:1.5">The move page is the form where she sets up her goal, picks which account to transfer from, and schedules a recurring contribution. It shows her long-term plan of $20,000 by May 31, 2028 and tells her how far along she is. The required states made me think through every way this form could go wrong. This includes the save-failed state, which says that nothing was scheduled and no money moved, because when a money transfer fails, the scariest question is whether the money is gone.</p>
       </div>
     </div>
+
+    <div class="k-center">
+      <p class="k-body">Altogether I built nineteen states across the four screens. The two that tested the design hardest were the bad month, where the Goal page has to say she’s behind without making her feel like she failed, and the save that fails, where the Move page has to say first that no money moved.</p>
+    </div>
   </section>
 
   <!-- ============ Fifth screen ============ -->
   <section class="k-fifth">
     <div class="k-fifth__intro">
-      <h2 class="section-title" style="width:400px">The Fifth Screen</h2>
-      <p class="k-body" style="width:400px; line-height:1.5">Once the four primary screens were designed, I used the AI assistant known as Claude to build out a fifth screen: the rewards screen. This allowed me to streamline workflow and gain experience in working with an AI tool to more efficiently work through development stages.</p>
-      <div class="k-quote" style="width:400px">
+      <h2 class="section-title" style="width:434px">The Fifth Screen</h2>
+      <p class="k-body" style="width:434px">Once the four primary screens were designed, I used the AI assistant known as Claude to build out a fifth screen: the rewards screen. This allowed me to streamline workflow and gain experience in working with an AI tool to more efficiently work through development stages.</p>
+      <div class="k-quote" style="width:434px">
         <span class="k-bar"></span>
-        <p style="flex:1">Claude was able to reference my asset library and already built components to build up two variations of a fifth screen.</p>
+        <p style="flex:1; line-height:1.6">Claude was able to reference my asset library and already built components to build up two variations of a fifth screen.</p>
       </div>
     </div>
 
@@ -269,9 +440,9 @@
             <figcaption class="k-caption abs" style="left:32px; right:-32px; top:241px">Reward Screen · Claude’s Second Version</figcaption>
           </figure>
         </div>
-        <div class="k-body" style="width:400px; line-height:1.5">
+        <div class="k-body" style="width:400px">
           <p>As you can see, both versions that Claude provided had answered entirely different goal questions than what I was trying to answer. It was much more focused on getting the user to get rewards rather than a nice bonus for paying debts or contributing to her savings on time. Visually, both screens felt much more cluttered and disconnected from Cushionly in a content sense. It felt much more like a game than a banking service, which is not the intent.</p>
-          <p style="margin-top:18px">I heavily edited these versions. I ended up going with Claude’s first version, as I liked the concept of being able to redeem gift cards for rewards when getting a certain amount of points to be spent around the place the user lives. Cushionly isn’t meant to be stressful; rather, it is meant to be a nice way to hold the user accountable. I think the amount of information left on the rewards screen does just that, and it nicely fits within the system of the rest of the screens.</p>
+          <p>I heavily edited these versions. I ended up going with Claude’s first version, as I liked the concept of being able to redeem gift cards for rewards when getting a certain amount of points to be spent around the place the user lives. Cushionly isn’t meant to be stressful; rather, it is meant to be a nice way to hold the user accountable. I think the amount of information left on the rewards screen does just that, and it nicely fits within the system of the rest of the screens.</p>
         </div>
       </div>
 
@@ -279,6 +450,36 @@
         <img class="k-shot" src="assets/kakeibo/reward-final.png" alt="Reward screen, final version" style="width:560px; height:398px">
         <figcaption class="k-caption" style="width:560px">Reward Screen · Final Version</figcaption>
       </figure>
+    </div>
+
+    <div class="k-quote-wrap">
+      <div class="k-quote" style="width:398px">
+        <span class="k-bar"></span>
+        <p style="width:378px; line-height:1.6">What the machine got wrong said something about my own file, and there were a few things I had to revise in order to support a more fleshed out web design.</p>
+      </div>
+    </div>
+    <div class="k-center">
+      <p class="k-body">Claude could only read my components and their names, not the goal behind them. Nothing in my file said rewards were a bonus for paying on time rather than the point of the app, so it built a game. I had to go in and undo this to make it more functional. Next time I would write the goal question into the file itself, in page descriptions and component names, so anyone building from it starts from the same question.</p>
+    </div>
+  </section>
+
+  <!-- ============ The prototype ============ -->
+  <section class="k-section k-prototype">
+    <div class="k-col" style="gap:18px; align-self:stretch">
+      <h2 class="section-title k-indent">The Prototype</h2>
+      <div class="k-center">
+        <p class="k-body">After the whole thing was developed, it was time to take the file and convert it into a working HTML and CSS to see whether the structure would hold up outside of Figma.</p>
+      </div>
+    </div>
+    <figure class="k-fig grow" style="width:535px; gap:5.732px; align-items:center; align-self:center">
+      <img class="k-shot" src="assets/kakeibo/prototype.png" alt="The Cushionly prototype running in a web browser" style="width:484px; height:268px; margin:2.5px 0; box-shadow:4px 4px 4px rgba(0,0,0,.35)">
+      <figcaption class="k-caption" style="width:483px">Prototype running in the browser</figcaption>
+    </figure>
+    <div class="k-center">
+      <div class="k-body">
+        <p>Things that worked really well during the transfer include visibility. I felt that everything was really easy to view and to find for the user. I also found that the information wasn’t overwhelming, which is important because that was one of the main things that I wanted to make different about my website compared to other banking websites.</p>
+        <p>However, I felt like something that could have been improved include the flow state on the move screen. The development of more modals when something would happen might be more helpful for direction the user. I also need to account for a layout to accommodate more information.</p>
+      </div>
     </div>
   </section>
 
