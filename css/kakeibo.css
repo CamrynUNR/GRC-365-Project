@@ -371,11 +371,6 @@
   color: var(--forest);
 }
 
-.k-qcard__a {
-  font-size: 10px;
-  line-height: 1.5;
-  color: #373737;
-}
 
 /* ---------- How the points work ---------- */
 .k-points {
@@ -409,17 +404,7 @@
   background: linear-gradient(160deg, var(--navy) 10%, var(--slate) 65%, var(--forest) 110%);
 }
 
-.k-pcard__label {
-  font-weight: 700;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mint);
-}
 
-.k-pcard--dark .k-pcard__label {
-  color: var(--bright);
-}
 
 .k-pcard__list {
   display: flex;
@@ -429,6 +414,11 @@
   font-size: 9.5px;
   line-height: 1.3;
   color: #373737;
+}
+
+.k-pcard__list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .k-pcard__list li {
@@ -459,18 +449,7 @@
   color: #fff;
 }
 
-.k-pcard__note {
-  margin-top: auto;
-  font-style: italic;
-  font-size: 8px;
-  line-height: 1.4;
-  color: var(--caption);
-}
 
-.k-pcard--dark .k-pcard__note {
-  margin-top: 0;
-  color: rgba(255, 255, 255, 0.75);
-}
 
 /* ---------- Persona ---------- */
 .k-persona {
