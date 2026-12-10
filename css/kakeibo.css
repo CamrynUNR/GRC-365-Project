@@ -358,6 +358,17 @@
   gap: 20px;
 }
 
+.k-compare__heads .k-screen-head {
+  gap: 9px;
+  font-size: 13px;
+}
+
+.k-compare__heads .k-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
 .k-compare__heads {
   display: flex;
   justify-content: center;
@@ -427,7 +438,7 @@
   align-items: center;
   justify-content: center;
   gap: 37px;
-  padding: 0 var(--pad) 56px;
+  padding: 0 var(--pad) 24px;
 }
 
 .k-style > .section-title {
@@ -666,7 +677,7 @@
 }
 
 .k-btn--primary {
-  align-self: flex-start;
+  align-self: center;
   width: 257px;
   border: 0;
   background: linear-gradient(to right, var(--lime), var(--bright));
@@ -697,7 +708,7 @@
   align-items: center;
   gap: 33px;
   padding-top: 6px;
-  padding-bottom: 48px;
+  padding-bottom: 20px;
 }
 
 .k-findings {
@@ -1081,7 +1092,7 @@
   display: flex;
   flex-direction: column;
   gap: 27px;
-  padding: 0 var(--pad) 48px;
+  padding: 0 var(--pad) 20px;
 }
 
 .k-fifth__intro {
@@ -1110,7 +1121,7 @@
 .k-prototype {
   gap: 24px;
   padding-top: 6px;
-  padding-bottom: 48px;
+  padding-bottom: 24px;
 }
 
 /* ---------- Conclusion ---------- */
@@ -1151,15 +1162,16 @@
   .k-hero__mockup { padding-top: 40px; }
   .k-persona { min-height: 0; padding-top: 48px; padding-bottom: 16px; }
   .k-exists { gap: 64px; }
-  .k-teardown, .k-hard { padding-bottom: 64px; }
+  .k-teardown { padding-bottom: 28px; }
+  .k-hard { padding-bottom: 64px; }
   .k-hard { gap: 56px; }
-  .k-style { gap: 52px; padding-bottom: 64px; }
-  .k-prototype { gap: 36px; padding-bottom: 64px; }
+  .k-style { gap: 52px; padding-bottom: 32px; }
+  .k-prototype { gap: 36px; padding-bottom: 32px; }
   .k-wireframes { gap: 36px; padding-bottom: 64px; }
   .k-wire-pair { gap: 24px; }
   .k-screens { gap: 56px; padding-bottom: 16px; }
   .k-screens > .k-row { gap: 40px !important; }
-  .k-fifth { gap: 40px; padding-bottom: 64px; }
+  .k-fifth { gap: 40px; padding-bottom: 28px; }
   .k-fifth__body { gap: 52px; }
-  .k-conclusion { padding-top: 16px; padding-bottom: 72px; }
+  .k-conclusion { padding-bottom: 72px; }
 }
