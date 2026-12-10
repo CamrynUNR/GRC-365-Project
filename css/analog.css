@@ -628,39 +628,10 @@ h2:nth-of-type(even) .peek,
   50% { transform: rotate(6deg) translateY(-3px); }
 }
 
-/* ---------- Real handwriting under The Problem ---------- */
-.handwriting {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.handwriting img {
-  width: 250px;
-  height: 170px;
-  object-fit: cover;
-  object-position: 50% 12%;
-  padding: 8px 8px 22px;
-  background: #fff;
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25);
-  transform: rotate(-2.5deg);
-}
-
-.handwriting .caption {
-  text-align: center;
-}
-
-/* ---------- Orange map-path dividers ---------- */
-.divider--gap {
-  margin-bottom: 32px;
-}
-
 /* ---------- World map phone that scrolls from Level 1 to Level 10 ---------- */
 .map-phone {
-  width: 270px;
-  height: 564px;
+  width: 220px;
+  height: 458px;
   padding: 10px;
   border: 1.5px solid #9a9aa6;
   border-radius: 42px;
@@ -673,8 +644,8 @@ h2:nth-of-type(even) .peek,
   z-index: 2;
   left: 50%;
   top: 10px;
-  width: 96px;
-  height: 22px;
+  width: 78px;
+  height: 18px;
   border-radius: 0 0 14px 14px;
   background: #1b1b1f;
   transform: translateX(-50%);
@@ -682,19 +653,19 @@ h2:nth-of-type(even) .peek,
 
 .map-phone__screen {
   position: relative;
-  width: 250px;
-  height: 543.5px;
+  width: 200px;
+  height: 435px;
   overflow: hidden;
-  border-radius: 32px;
+  border-radius: 27px;
   background: #0b9a98;
 }
 
-/* 250px wide: the map is 918px tall. It starts with Level 1 just above the
+/* 200px wide: the map is 734px tall. It starts with Level 1 just above the
    icon bar (as in the app) and pans up to Level 10, then back down. */
 .map-phone__map {
-  width: 250px;
+  width: 200px;
   height: auto;
-  transform: translateY(-437.8px);
+  transform: translateY(-299px);
   animation: map-pan 14s ease-in-out infinite;
 }
 
@@ -702,14 +673,14 @@ h2:nth-of-type(even) .peek,
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 250px;
+  width: 200px;
   height: auto;
 }
 
 @keyframes map-pan {
-  0%, 12% { transform: translateY(-437.8px); }
+  0%, 12% { transform: translateY(-299px); }
   50%, 62% { transform: translateY(0); }
-  100% { transform: translateY(-437.8px); }
+  100% { transform: translateY(-299px); }
 }
 
 /* ---------- Hero: readable facts and captions ---------- */
