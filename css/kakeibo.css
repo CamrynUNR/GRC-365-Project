@@ -10,6 +10,9 @@
   --light-green: #d4f5a0;
   --caption: #5b6472;
   --shadow: 4px 4px 4px rgba(25, 15, 48, 0.35);
+  /* One style for every white content card */
+  --card-radius: 10px;
+  --card-shadow: 0 4px 12px rgba(25, 15, 48, 0.12), 0 1px 3px rgba(25, 15, 48, 0.08);
   display: flex;
   flex-direction: column;
 }
@@ -78,7 +81,7 @@
 
 .k-caption {
   font-style: italic;
-  font-size: 8px;
+  font-size: 9px;
   line-height: normal;
   color: var(--caption);
 }
@@ -205,6 +208,7 @@
 }
 
 .k-hero__mockup figcaption {
+  font-size: 9px !important;
   /* Starts at the laptop's left edge (the hinge is its widest part) */
   width: calc(437.652px * var(--z, 1));
   font-style: italic;
@@ -331,18 +335,32 @@
   height: 13px;
 }
 
+/* ---------- Background bands (break up the long light-gray stretch) ---------- */
+.k-band--green {
+  background: linear-gradient(110.89deg, #f2f9ee 2.4876%, var(--light-green) 84.47%, var(--bright) 132.83%);
+}
+
+.k-band--navy {
+  background: linear-gradient(137.34deg, var(--navy) 8.333%, var(--slate) 61.47%, var(--forest) 101.42%);
+}
+
+.k-band--navy .k-pull {
+  border-image: linear-gradient(to bottom, var(--lime), var(--forest)) 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
 /* ---------- What is Kakeibo ---------- */
 .k-kakeibo {
   align-items: center;
   gap: 28px;
   padding-top: 32px;
-  padding-bottom: 8px;
+  padding-bottom: 40px;
 }
 
 .k-questions {
   display: grid;
-  grid-template-columns: repeat(2, 230px);
-  gap: 14px;
+  grid-template-columns: repeat(4, 128px);
+  gap: 16px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -351,24 +369,28 @@
 .k-qcard {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px 16px;
-  background: #fff;
-  box-shadow: 4px 4px 4px rgba(25, 15, 48, 0.2);
+  gap: 10px;
+  padding: 14px;
+  border: 0.68px solid rgba(17, 255, 131, 0.35);
+  border-radius: var(--card-radius);
+  background: linear-gradient(164.6deg, var(--navy) 8.333%, var(--slate) 66.667%, var(--forest) 115%);
+  box-shadow: var(--card-shadow);
 }
 
 .k-qcard .k-badge {
   width: 22px;
   height: 22px;
+  background: var(--bright);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .k-qcard__q {
   font-weight: 600;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--forest);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #fff;
 }
 
 
@@ -376,7 +398,7 @@
 .k-points {
   align-items: center;
   gap: 24px;
-  padding-top: 6px;
+  padding-top: 40px;
   padding-bottom: 40px;
 }
 
@@ -394,9 +416,9 @@
   flex: 1 0 0;
   min-width: 1px;
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   background: #fff;
-  box-shadow: 4px 4px 4px rgba(25, 15, 48, 0.2);
+  box-shadow: var(--card-shadow);
 }
 
 .k-pcard--dark {
@@ -529,8 +551,8 @@
 /* ---------- Proposal ---------- */
 .k-proposal {
   align-items: center;
-  padding-top: 15px;
-  padding-bottom: 48px;
+  padding-top: 44px;
+  padding-bottom: 44px;
 }
 
 .k-pull {
@@ -863,7 +885,8 @@
 .k-finding__card {
   padding: 14.484px 16.554px;
   background: #fff;
-  box-shadow: 4.138px 4.138px 4.138px rgba(25, 15, 48, 0.35);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   font-weight: 600;
   font-size: 12.415px;
   line-height: 1.4;
@@ -950,7 +973,7 @@
 
 .k-status__text {
   width: 90px;
-  font-size: 6.836px;
+  font-size: 7.5px;
   line-height: 1.4;
   color: #f3f3f3;
 }
@@ -986,13 +1009,13 @@
 }
 
 .k-miss__note {
-  font-size: 5.571px;
+  font-size: 7px;
   line-height: 1.4;
   color: #000;
 }
 
 .k-miss__sub {
-  font-size: 6.963px;
+  font-size: 7.5px;
   line-height: 1.2;
   color: #0d2c48;
 }
@@ -1021,7 +1044,7 @@
 
 .k-dash__date {
   margin-top: 3.506px;
-  font-size: 7.012px;
+  font-size: 8px;
   line-height: 1.4;
   color: #b3b3b3;
 }
@@ -1087,7 +1110,7 @@
   padding: 5.259px 13.148px;
   border: 0.438px solid #266a28;
   border-radius: 14.024px;
-  font-size: 7.012px;
+  font-size: 8px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -1179,9 +1202,9 @@
   padding-bottom: 32px;
 }
 
-/* Image captions are 8px at every screen size, even inside figures that grow */
+/* Image captions are 9px at every screen size, even inside figures that grow */
 .grow .k-caption {
-  font-size: calc(8px / var(--z, 1));
+  font-size: calc(9px / var(--z, 1));
 }
 
 /* The final reward screen grows a little less than the other figures */
@@ -1190,7 +1213,7 @@
 }
 
 .k-final .k-caption {
-  font-size: calc(8px / (var(--z, 1) * 0.88));
+  font-size: calc(9px / (var(--z, 1) * 0.88));
 }
 
 /* Headings and quotes that start at the left edge of the 400px paragraphs */
@@ -1296,6 +1319,8 @@
   .k-hero__mockup { padding-top: 40px; }
   .k-persona { min-height: 0; padding-top: 48px; padding-bottom: 16px; }
   .k-exists { gap: 64px; }
+  .k-kakeibo { padding-top: 48px; padding-bottom: 56px; }
+  .k-proposal { padding-top: 56px; padding-bottom: 56px; }
   .k-teardown { padding-bottom: 28px; }
   .k-hard { padding-bottom: 64px; }
   .k-hard { gap: 56px; }
@@ -1308,4 +1333,99 @@
   .k-fifth { gap: 40px; padding-bottom: 28px; }
   .k-fifth__body { gap: 52px; }
   .k-conclusion { padding-bottom: 72px; }
+}
+
+/* ---------- Click-to-enlarge screenshots (js/lightbox.js) ---------- */
+.lb-zoomable {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lb-zoomable:hover {
+  transform: translateY(-2px);
+}
+
+.lb-zoomable:focus-visible {
+  outline: 2px solid var(--bright, #11ff83);
+  outline-offset: 3px;
+}
+
+.lb-open,
+.lb-open body {
+  overflow: hidden;
+}
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 32px;
+  background: rgba(12, 8, 24, 0.9);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lb[hidden] {
+  display: none;
+}
+
+.lb--show {
+  opacity: 1;
+}
+
+.lb__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lb__img {
+  max-width: min(1400px, 94vw);
+  max-height: calc(100vh - 130px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lb__caption {
+  font-family: "Inter", system-ui, sans-serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #d4f5a0;
+  text-align: center;
+}
+
+.lb__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(17, 255, 131, 0.5);
+  border-radius: 50%;
+  background: #190f30;
+  font: 600 24px/1 "Inter", system-ui, sans-serif;
+  color: #11ff83;
+}
+
+.lb__close:focus-visible {
+  outline: 2px solid #11ff83;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb,
+  .lb-zoomable {
+    transition: none;
+  }
+
+  .lb-zoomable:hover {
+    transform: none;
+  }
 }
