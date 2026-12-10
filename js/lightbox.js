@@ -1,5 +1,5 @@
 /* Click-to-enlarge for case-study screenshots.
-   Any screenshot (.k-shot, .k-ref, or an image inside a figure) opens full
+   Any screenshot (.k-shot, .k-ref, [data-zoom], or an image inside a figure) opens full
    size in an overlay. Close with the × button, a click anywhere, or Escape.
    Styles live in css/kakeibo.css (.lb-*). */
 (function () {
@@ -9,7 +9,7 @@
   if (!page) return;
 
   var images = Array.prototype.filter.call(
-    page.querySelectorAll(".k-shot, .k-ref, figure img"),
+    page.querySelectorAll(".k-shot, .k-ref, figure img, img[data-zoom]"),
     function (img) {
       // Skip the laptop mockup in the hero and decorative images
       return !img.closest(".macbook") && img.getAttribute("alt");

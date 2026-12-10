@@ -335,26 +335,12 @@
   height: 13px;
 }
 
-/* ---------- Background bands (break up the long light-gray stretch) ---------- */
-.k-band--green {
-  background: linear-gradient(110.89deg, #f2f9ee 2.4876%, var(--light-green) 84.47%, var(--bright) 132.83%);
-}
-
-.k-band--navy {
-  background: linear-gradient(137.34deg, var(--navy) 8.333%, var(--slate) 61.47%, var(--forest) 101.42%);
-}
-
-.k-band--navy .k-pull {
-  border-image: linear-gradient(to bottom, var(--lime), var(--forest)) 1;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
 /* ---------- What is Kakeibo ---------- */
 .k-kakeibo {
   align-items: center;
   gap: 28px;
   padding-top: 32px;
-  padding-bottom: 40px;
+  padding-bottom: 8px;
 }
 
 .k-questions {
@@ -398,7 +384,7 @@
 .k-points {
   align-items: center;
   gap: 24px;
-  padding-top: 40px;
+  padding-top: 6px;
   padding-bottom: 40px;
 }
 
@@ -551,8 +537,8 @@
 /* ---------- Proposal ---------- */
 .k-proposal {
   align-items: center;
-  padding-top: 44px;
-  padding-bottom: 44px;
+  padding-top: 15px;
+  padding-bottom: 48px;
 }
 
 .k-pull {
@@ -1319,8 +1305,6 @@
   .k-hero__mockup { padding-top: 40px; }
   .k-persona { min-height: 0; padding-top: 48px; padding-bottom: 16px; }
   .k-exists { gap: 64px; }
-  .k-kakeibo { padding-top: 48px; padding-bottom: 56px; }
-  .k-proposal { padding-top: 56px; padding-bottom: 56px; }
   .k-teardown { padding-bottom: 28px; }
   .k-hard { padding-bottom: 64px; }
   .k-hard { gap: 56px; }
