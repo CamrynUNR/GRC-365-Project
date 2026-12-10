@@ -205,7 +205,8 @@
 }
 
 .k-hero__mockup figcaption {
-  width: 386px;
+  /* Starts at the laptop's left edge (the hinge is its widest part) */
+  width: calc(437.652px * var(--z, 1));
   font-style: italic;
   font-size: 8px;
   line-height: 10px;
@@ -454,6 +455,19 @@
 
 .k-library > .k-body {
   margin-top: -5px;
+}
+
+.k-library__buttons {
+  align-self: center;
+}
+
+.k-library__buttons .k-components {
+  width: 340px;
+  padding: 16px;
+}
+
+.k-library__buttons .k-btn--primary {
+  width: 220px;
 }
 
 .k-needs {
