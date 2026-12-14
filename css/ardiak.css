@@ -611,6 +611,16 @@
   color: var(--ink-blue);
 }
 
+/* The 7 has no descender, so trim the empty space under it */
+.a-spot__big--seven {
+  line-height: 0.8;
+  margin-bottom: -48px;
+}
+
+.a-spot {
+  padding-bottom: 8px;
+}
+
 .a-spot__big {
   font-family: "Ardiak", serif;
   letter-spacing: -0.13em;
@@ -620,7 +630,7 @@
 
 /* ---------- In use ---------- */
 .a-inuse {
-  padding-top: 30px;
+  padding-top: 20px;
 }
 
 .a-inuse > .a-col {
