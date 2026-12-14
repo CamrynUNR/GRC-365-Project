@@ -942,6 +942,84 @@ a {
   top: calc(518.2 * var(--u));
 }
 
+/* ---------- Ardiak: title and glyphs set in the Ardiak typeface itself ---------- */
+@font-face {
+  font-family: "Ardiak";
+  src: url("../assets/fonts/ARDIAK-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+.proj--ar {
+  height: calc(780 * var(--u));
+}
+
+.proj--ar .proj__name {
+  top: calc(22 * var(--u));
+  font-family: "Ardiak", serif;
+  font-weight: 400;
+  font-size: calc(144 * var(--name) * var(--u));
+  line-height: 0.8;
+  text-align: center;
+  text-transform: lowercase;
+  letter-spacing: -0.04em;
+  color: #671612;
+}
+
+.proj--ar .proj__card {
+  left: calc(150 * var(--u));
+  top: calc(120 * var(--u));
+  width: calc(760 * var(--u));
+  height: calc(340 * var(--u));
+  gap: calc(56 * var(--u));
+  padding: 0 calc(120 * var(--u)) 0 calc(100 * var(--u));
+}
+
+.proj--ar .proj__desc {
+  font-size: calc(21 * var(--u));
+}
+
+.proj--ar .proj__kicker {
+  font-size: calc(14 * var(--u));
+}
+
+.proj__glyphs {
+  left: calc(150 * var(--u));
+  top: calc(490 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(56 * var(--u));
+  margin: 0;
+  font-family: "Ardiak", serif;
+  font-size: calc(150 * var(--u));
+  line-height: 0.87;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.proj__glyphs .is-accent {
+  color: #671612;
+}
+
+.proj__mockup {
+  left: calc(790 * var(--u));
+  top: calc(200 * var(--u));
+  width: calc(600 * var(--u));
+  height: calc(398 * var(--u));
+  margin: 0;
+  box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.25);
+}
+
+.proj__mockup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proj--ar .pf-btn {
+  left: calc(410.5 * var(--u));
+  top: calc(689 * var(--u));
+}
+
 /* ======================================================================
    MY PROJECTS (work.html)
    ====================================================================== */
@@ -1143,7 +1221,8 @@ a {
   /* Projects: the layered artboards become a simple column */
   .proj,
   .proj--cq,
-  .proj--cu {
+  .proj--cu,
+  .proj--ar {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1159,7 +1238,8 @@ a {
 
 
   .proj--cq .proj__card,
-  .proj--cu .proj__card {
+  .proj--cu .proj__card,
+  .proj--ar .proj__card {
     width: 100%;
     height: auto;
     gap: 20px;
@@ -1167,9 +1247,15 @@ a {
   }
 
   .proj__desc,
-  .proj--cu .proj__desc { font-size: 17px; }
+  .proj--cu .proj__desc,
+  .proj--ar .proj__desc { font-size: 17px; }
   .proj__kicker,
-  .proj--cu .proj__kicker { font-size: 12px; line-height: 1.6; }
+  .proj--cu .proj__kicker,
+  .proj--ar .proj__kicker { font-size: 12px; line-height: 1.6; }
+
+  .proj--ar .proj__name { font-size: 64px; }
+  .proj__glyphs { font-size: 18vw; gap: 6vw; }
+  .proj__mockup { width: 90vw; height: auto; aspect-ratio: 600 / 398; }
 
   .proj__phone {
     width: 70vw;
