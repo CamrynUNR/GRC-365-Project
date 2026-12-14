@@ -942,7 +942,7 @@ a {
   top: calc(518.2 * var(--u));
 }
 
-/* ---------- Ardiak: name in Beauty Rachela (outlined SVG); glyph row in the Ardiak typeface ---------- */
+/* ---------- Ardiak: name in Beauty Rachela (outlined SVG); sliding alphabet in the Ardiak typeface ---------- */
 @font-face {
   font-family: "Ardiak";
   src: url("../assets/fonts/ARDIAK-Regular.otf") format("opentype");
@@ -977,22 +977,35 @@ a {
   font-size: calc(14 * var(--u));
 }
 
-.proj__glyphs {
-  left: calc(150 * var(--u));
+/* The alphabet slides across the section, behind the mockup, like the Cursive Quest characters */
+.proj--ar .pf-abc {
+  left: calc(24.59 * var(--u));
   top: calc(442 * var(--u));
-  display: flex;
-  align-items: flex-end;
-  gap: calc(56 * var(--u));
-  margin: 0;
-  font-family: "Ardiak", serif;
-  font-size: calc(150 * var(--u));
-  line-height: 0.87;
-  letter-spacing: -0.05em;
-  color: var(--ink);
+  width: calc(1220 * var(--u));
+  height: calc(150 * var(--u));
+  overflow: hidden;
 }
 
-.proj__glyphs .is-accent {
-  color: #671612;
+.pf-abc__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  font-family: "Ardiak", serif;
+  font-size: calc(120 * var(--u));
+  line-height: 1;
+  color: var(--ink);
+  animation: pf-abc-slide 40s linear infinite;
+}
+
+/* A right margin (not flex gap) keeps both copies the same width, so -50% loops seamlessly */
+.pf-abc__track span {
+  flex-shrink: 0;
+  margin-right: calc(40 * var(--u));
+}
+
+@keyframes pf-abc-slide {
+  to { transform: translateX(-50%); }
 }
 
 .proj__mockup {
@@ -1248,7 +1261,9 @@ a {
   .proj--cu .proj__kicker,
   .proj--ar .proj__kicker { font-size: 12px; line-height: 1.6; }
 
-  .proj__glyphs { font-size: 18vw; gap: 6vw; }
+  .proj--ar .pf-abc { width: 100vw; height: auto; }
+  .pf-abc__track { font-size: 20vw; }
+  .pf-abc__track span { margin-right: 6vw; }
   .proj__mockup { width: 90vw; height: auto; aspect-ratio: 600 / 398; }
 
   .proj__phone {
