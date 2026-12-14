@@ -604,9 +604,11 @@
   width: 560px;
 }
 
-.a-spot__row .a-cap {
-  width: 200px;
-  font-size: 10px;
+.a-spot__cap {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-blue);
 }
 
 .a-spot__big {
