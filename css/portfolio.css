@@ -942,7 +942,7 @@ a {
   top: calc(518.2 * var(--u));
 }
 
-/* ---------- Ardiak: title and glyphs set in the Ardiak typeface itself ---------- */
+/* ---------- Ardiak: name in Beauty Rachela (outlined SVG); glyph row in the Ardiak typeface ---------- */
 @font-face {
   font-family: "Ardiak";
   src: url("../assets/fonts/ARDIAK-Regular.otf") format("opentype");
@@ -950,24 +950,19 @@ a {
 }
 
 .proj--ar {
-  height: calc(780 * var(--u));
+  height: calc(732 * var(--u));
 }
 
-.proj--ar .proj__name {
-  top: calc(22 * var(--u));
-  font-family: "Ardiak", serif;
-  font-weight: 400;
-  font-size: calc(144 * var(--name) * var(--u));
-  line-height: 0.8;
-  text-align: center;
-  text-transform: lowercase;
-  letter-spacing: -0.04em;
-  color: #671612;
+.proj--ar .proj__name { top: calc(22 * var(--u)); }
+
+.proj--ar .proj__name img {
+  width: calc(367.44 * var(--name) * var(--u));
+  height: calc(94.21 * var(--name) * var(--u));
 }
 
 .proj--ar .proj__card {
   left: calc(150 * var(--u));
-  top: calc(120 * var(--u));
+  top: calc(72 * var(--u));
   width: calc(760 * var(--u));
   height: calc(340 * var(--u));
   gap: calc(56 * var(--u));
@@ -984,7 +979,7 @@ a {
 
 .proj__glyphs {
   left: calc(150 * var(--u));
-  top: calc(490 * var(--u));
+  top: calc(442 * var(--u));
   display: flex;
   align-items: flex-end;
   gap: calc(56 * var(--u));
@@ -1002,7 +997,7 @@ a {
 
 .proj__mockup {
   left: calc(790 * var(--u));
-  top: calc(200 * var(--u));
+  top: calc(152 * var(--u));
   width: calc(600 * var(--u));
   height: calc(398 * var(--u));
   margin: 0;
@@ -1017,7 +1012,7 @@ a {
 
 .proj--ar .pf-btn {
   left: calc(410.5 * var(--u));
-  top: calc(689 * var(--u));
+  top: calc(641 * var(--u));
 }
 
 /* ======================================================================
@@ -1253,7 +1248,6 @@ a {
   .proj--cu .proj__kicker,
   .proj--ar .proj__kicker { font-size: 12px; line-height: 1.6; }
 
-  .proj--ar .proj__name { font-size: 64px; }
   .proj__glyphs { font-size: 18vw; gap: 6vw; }
   .proj__mockup { width: 90vw; height: auto; aspect-ratio: 600 / 398; }
 
